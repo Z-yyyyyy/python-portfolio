@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我 · 张耀尹</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body>
+    <!-- ========== 导航栏 ========== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html" class="active">关于我</a></li>
+                <li><a href="projects.html">作品集</a></li>
+                <li><a href="contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== 主内容 ========== -->
+    <main class="page">
+        <!-- 头像 + 基本信息 -->
+        <div class="about-header">
+            <img class="avatar" src="assets/images/avatar.jpg" alt="张耀尹">
+            <div>
+                <h1>张 耀 尹</h1>
+                <div class="major">数据科学与大数据技术 · 本科生</div>
+                <div class="school">理学院 · 2025 级</div>
+            </div>
+        </div>
+
+        <!-- 个人简介 -->
+        <div class="info-block">
+            <h3>📖 个人简介</h3>
+            <p>
+                我是一名对数据、代码和问题解决充满热情的本科生。日常用 Python 做数据分析、写可视化图表、搭小型 Web 看板；
+                课余参与数学建模与统计建模竞赛，锻炼建模思维和协作能力。喜欢把复杂的东西拆解成简单的步骤，
+                也喜欢让数据"讲故事"——一张好图胜过千言。
+            </p>
+        </div>
+
+        <!-- 学习经历 -->
+        <div class="info-block">
+            <h3>🎓 学习经历</h3>
+            <ul>
+                <li><strong>理学院 · 数据科学与大数据技术</strong>　2025 — 至今</li>
+                <li>主修课程：Python 程序设计、数据结构与算法、数据可视化、数学建模</li>
+                <li>GPA 保持在专业前列，注重实践与课程外拓展</li>
+            </ul>
+        </div>
+
+        <!-- 技能 -->
+        <div class="info-block">
+            <h3>🛠️ 技能栈</h3>
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Matplotlib</span>
+                <span class="tag">Seaborn</span>
+                <span class="tag">Pyecharts</span>
+                <span class="tag">Flask</span>
+                <span class="tag">HTML / CSS</span>
+                <span class="tag">数据建模</span>
+                <span class="tag">数据可视化</span>
+            </div>
+        </div>
+
+        <!-- 证书（弱化：一行带过，不做突出卡片） -->
+        <div class="info-block" style="opacity:.68;">
+            <h3>🏅 证书 & 奖项</h3>
+            <p style="font-size:12px;color:#888;line-height:1.9;">
+                大学英语四级 · 计算机二级（Python 语言程序设计）· 2026 数学建模校赛 A 题参赛 · 2026 统计建模竞赛（本科生组）
+            </p>
+        </div>
+        <!-- ========== 技术作品 · 3D 旋转画廊 ========== -->
+        <div style="margin-top:44px;">
+            <h2 class="section-title">技术作品</h2>
+            <p style="font-size:14px;color:#888;margin-bottom:4px;">
+                我用 Python 做过的一些东西（含市调大赛的数据可视化）—— 拖拽旋转，点击卡片就能看到详情。
+            </p>
+
+            <div class="gallery-wrap">
+                <div class="gallery-bg"></div>
+
+                <button class="nav-arrow prev" onclick="rotateStep(-1)" aria-label="上一张">‹</button>
+
+                <div class="scene" id="scene">
+                    <div class="carousel" id="carousel"><!-- 卡片由 JS 生成 --></div>
+                </div>
+
+                <button class="nav-arrow next" onclick="rotateStep(1)" aria-label="下一张">›</button>
+
+                <div class="dots" id="dots"></div>
+                <div class="gallery-hint">
+                    <span>🖱️ 拖拽旋转</span>
+                    <span>·</span>
+                    <span>👆 点击看详情</span>
+                    <span>·</span>
+                    <span>⌨️ ← → 切换</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== 模态框 ========== -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+        <p style="margin-top:6px;">Python 程序设计课程作业 <span class="wine">·</span> 个人网站</p>
+    </footer>
+    <!-- ========== 3D 画廊脚本 ========== -->
+    <script>
+    const CARDS = [
+        { id:'mnist', emoji:'🤖', img:'assets/images/titanic/feature_importance.png',
+          title:'AI 手写数字识别', subtitle:'从 0 实现 MLP 神经网络',
+          tags:['Python','NumPy','机器学习'],
+          desc:`<p>用纯 NumPy 从零搭建多层感知机（MLP），在 MNIST 手写数字数据集上达到 <strong>96%+ 准确率</strong>。</p><p>手写前向传播、反向传播、Softmax 与交叉熵损失，没有使用任何深度学习框架。</p>`,
+          link:'details/mnist.html', linkText:'查看完整详情 →' },
+        { id:'flask', emoji:'📊', img:'assets/images/tips/图3_两列_账单与小费散点.png',
+          title:'Flask 交互式数据看板', subtitle:'Pandas + Pyecharts 10+ 张图表',
+          tags:['Flask','Pandas','Pyecharts'],
+          desc:`<p>用 Flask 部署的交互式数据看板，展示 Tips 餐厅小费数据集的多维度分析。</p><p>运行 <code>python app.py</code>，浏览器访问 <code>127.0.0.1:5000</code> 即可查看全部图表。</p>`,
+          link:'details/flask-dashboard.html', linkText:'查看完整详情 →' },
+        { id:'titanic', emoji:'🚢', img:'assets/images/titanic/confusion.png',
+          title:'Titanic 生还率预测', subtitle:'完整的数据挖掘流程',
+          tags:['数据挖掘','逻辑回归','可视化'],
+          desc:`<p>数据清洗 → 探索性分析 → 特征工程 → 逻辑回归建模 → 混淆矩阵评估，走完整个数据科学工作流。</p><p>发现"性别""舱位""票价"与生还最相关。</p>`,
+          link:'details/titanic.html', linkText:'查看完整详情 →' },
+        { id:'numpy', emoji:'📈', img:'assets/images/numpy/fig2_相关系数热图.png',
+          title:'NumPy 综合实验', subtitle:'统计 + 蒙特卡罗 + 图像处理',
+          tags:['NumPy','Matplotlib'],
+          desc:`<p>四个任务：Iris 统计分析、蒙特卡罗撒点求 π、矩阵运算、图像灰度化与二值化。</p><p>最大收获：NumPy 向量化比手写 for 循环快几十倍。</p>`,
+          link:'details/numpy-lab.html', linkText:'查看完整详情 →' },
+        { id:'modeling', emoji:'📐', img:'assets/images/numpy/fig1_散点图.png',
+          title:'2026 数学建模校赛 A 题', subtitle:'多无人艇巡检路径优化',
+          tags:['运筹优化','K-Means','TSP'],
+          desc:`<p>三人组队，解决带约束的多车辆路径规划问题（MVRP）。</p><p>方案：K-Means 聚类分组 + 最近邻启发式 + 2-opt 局部优化。</p>`,
+          link:'details/math-modeling.html', linkText:'查看完整详情 →' },
+        { id:'tips', emoji:'💡', img:'assets/images/tips/图9_多图_seaborn组合图.png',
+          title:'Tips 数据集可视化', subtitle:'Seaborn 9 张图系统分析',
+          tags:['Seaborn','Matplotlib'],
+          desc:`<p>用 Seaborn PairGrid、箱线图、热力图等，对餐厅小费数据做从单变量到多变量的系统可视化。</p><p>关键发现：消费总额与小费正相关（r ≈ 0.68）。</p>`,
+          link:'details/tips-viz.html', linkText:'查看完整详情 →' },
+        { id:'survey-wordcloud', emoji:'☁️', img:'assets/images/paper/wordcloud.jpg',
+          title:'公众讨论词云', subtitle:'从 2000+ 条评论里长出的关键词',
+          tags:['Jieba','WordCloud','Matplotlib'],
+          desc:`<p>对知乎「云南小红村直播带货」2000 余条评论做分词与词频统计，用 <strong>Jieba + WordCloud</strong> 画出高频词云，公众讨论焦点一眼可见。</p>`,
+          link:'', linkText:'' },
+        { id:'survey-sentiment', emoji:'💬', img:'assets/images/paper/sentiment.jpg',
+          title:'社交媒体情感分析', subtitle:'BERT-BiLSTM 细粒度情感识别',
+          tags:['BERT-BiLSTM','Matplotlib','Seaborn'],
+          desc:`<p>BERT-BiLSTM 融合模型做情感识别（准确率 93% / F1 0.958），再用 <strong>Matplotlib / Seaborn</strong> 把「货品真实性」「助农情怀」的正负情感画成量化图谱。</p>`,
+          link:'', linkText:'' },
+        { id:'survey-importance', emoji:'🌲', img:'assets/images/paper/importance.jpg',
+          title:'随机森林特征重要性', subtitle:'哪些因素真正驱动购买意愿',
+          tags:['Scikit-learn','Seaborn','Matplotlib'],
+          desc:`<p>随机森林回归拆解 360 名消费者溢价意愿的关键驱动因素：<strong>Scikit-learn</strong> 训练 + <strong>Seaborn</strong> 画特征重要性条形图。</p>`,
+          link:'', linkText:'' },
+        { id:'survey-scatter', emoji:'🔵', img:'assets/images/paper/scatter.jpg',
+          title:'关键变量散点图矩阵', subtitle:'认知、信任与意愿的相关结构',
+          tags:['Seaborn','Pandas','Matplotlib'],
+          desc:`<p><strong>Pandas</strong> 整理问卷数据、<strong>Seaborn pairplot</strong> 画关键变量散点图矩阵，直观呈现「认知→信任→溢价 / 推荐」的关系网。</p>`,
+          link:'', linkText:'' }
+    ];
+
+    const carousel = document.getElementById('carousel');
+    const sceneEl = document.getElementById('scene');
+    const dotsContainer = document.getElementById('dots');
+
+    const COUNT = CARDS.length;
+    const ANGLE_PER = 360 / COUNT;
+    const RADIUS = 420;
+    let currentAngle = 0, targetAngle = 0;
+    const autoSpeed = 0.18;
+    let isHovering = false, isDragging = false;
+    let dragStartX = 0, dragStartAngle = 0, activeIndex = 0;
+
+    CARDS.forEach((card, i) => {
+        const el = document.createElement('div');
+        el.className = 'photo-card';
+        el.innerHTML = `
+            <img src="${card.img}" alt="${card.title}" loading="lazy"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="photo-placeholder" style="display:none;">${card.emoji}</div>
+            <div class="photo-info">
+                <h3>${card.title}</h3>
+                <p>${card.subtitle}</p>
+                <div class="photo-tags">${card.tags.map(t => `<span>${t}</span>`).join('')}</div>
+            </div>`;
+        el.addEventListener('click', () => { if (!isDragging) openModal(i); });
+        carousel.appendChild(el);
+    });
+
+    CARDS.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => { currentAngle += (activeIndex - i) * ANGLE_PER; targetAngle = currentAngle; });
+        dotsContainer.appendChild(dot);
+    });
+
+    const photoCards = document.querySelectorAll('.photo-card');
+    const dots = document.querySelectorAll('.dot');
+
+    function updateCarousel() {
+        carousel.style.transform = `rotateY(${currentAngle}deg)`;
+        photoCards.forEach((card, i) => {
+            const angle = currentAngle + i * ANGLE_PER;
+            const normalized = ((angle % 360) + 360) % 360;
+            card.style.transform = `rotateY(${angle}deg) translateZ(${RADIUS}px) rotateY(${-angle}deg)`;
+            card.classList.toggle('front', normalized < 20 || normalized > 340);
+            const distFront = Math.min(normalized, 360 - normalized);
+            card.style.filter = `brightness(${1 - Math.min(distFront / 180, 0.15)})`;
+        });
+        let bestIndex = 0, bestDist = 360;
+        photoCards.forEach((_, i) => {
+            const normalized = ((currentAngle + i * ANGLE_PER) % 360 + 360) % 360;
+            const dist = Math.min(normalized, 360 - normalized);
+            if (dist < bestDist) { bestDist = dist; bestIndex = i; }
+        });
+        if (bestIndex !== activeIndex) {
+            activeIndex = bestIndex;
+            dots.forEach((d, i) => d.classList.toggle('active', i === bestIndex));
+        }
+    }
+
+    function animate() {
+        if (!isHovering && !isDragging) currentAngle -= autoSpeed;
+        else currentAngle += (targetAngle - currentAngle) * 0.1;
+        updateCarousel();
+        requestAnimationFrame(animate);
+    }
+
+    sceneEl.addEventListener('mouseenter', () => { isHovering = true; });
+    sceneEl.addEventListener('mouseleave', () => { isHovering = false; });
+
+    sceneEl.addEventListener('mousedown', (e) => {
+        dragStartX = e.clientX; dragStartAngle = currentAngle; isDragging = false;
+    });
+    document.addEventListener('mousemove', (e) => {
+        if (dragStartX === 0) return;
+        const dx = e.clientX - dragStartX;
+        if (!isDragging && Math.abs(dx) > 6) isDragging = true;
+        if (isDragging) currentAngle = dragStartAngle + dx * 0.4;
+    });
+    document.addEventListener('mouseup', () => { isDragging = false; dragStartX = 0; });
+
+    sceneEl.addEventListener('touchstart', (e) => {
+        dragStartX = e.touches[0].clientX; dragStartAngle = currentAngle; isDragging = false;
+    });
+    document.addEventListener('touchmove', (e) => {
+        if (dragStartX === 0) return;
+        const dx = e.touches[0].clientX - dragStartX;
+        if (!isDragging && Math.abs(dx) > 6) isDragging = true;
+        if (isDragging) { currentAngle = dragStartAngle + dx * 0.4; e.preventDefault(); }
+    }, { passive: false });
+    document.addEventListener('touchend', () => { isDragging = false; dragStartX = 0; });
+
+    function rotateStep(dir) { currentAngle += dir * ANGLE_PER; targetAngle = currentAngle; }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') rotateStep(-1);
+        if (e.key === 'ArrowRight') rotateStep(1);
+        if (e.key === 'Escape') closeModal();
+    });
+
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal(i) {
+        const c = CARDS[i];
+        const linkHtml = c.link ? `<a class="modal-link" href="${c.link}">${c.linkText}</a>` : '';
+        modalContent.innerHTML = `
+            <div class="modal-hero"><img src="${c.img}" alt="${c.title}"></div>
+            <div class="modal-body">
+                <h2>${c.title}</h2>
+                <div class="modal-tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                <div class="modal-desc">${c.desc}</div>
+                ${linkHtml}
+            </div>`;
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    animate();
+    </script>
+</body>
+</html>

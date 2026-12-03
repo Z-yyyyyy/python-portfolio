@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我 · 张耀尹</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- ========== 导航栏 ========== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="projects.html">作品集</a></li>
+                <li><a href="contact.html" class="active">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== 主内容 ========== -->
+    <main class="page">
+        <!-- 页面标题 -->
+        <section class="hero">
+            <h1>联 系 我</h1>
+            <div class="subtitle">欢迎交流 · 一起造点有意思的东西</div>
+        </section>
+
+        <!-- 联系方式列表 -->
+        <ul class="contact-list">
+            <li>
+                <div class="contact-icon">📧</div>
+                <div>
+                    <div class="contact-label">电子邮箱</div>
+                    <a class="contact-value" href="mailto:zyy15987126732@qq.com">zyy15987126732@qq.com</a>
+                </div>
+            </li>
+            <li>
+                <div class="contact-icon">🐙</div>
+                <div>
+                    <div class="contact-label">GitHub</div>
+                    <a class="contact-value" href="https://github.com/" target="_blank">github.com/zhangyaoyin</a>
+                </div>
+            </li>
+            <li>
+                <div class="contact-icon">🎓</div>
+                <div>
+                    <div class="contact-label">所在院校</div>
+                    <div class="contact-value">理学院 · 数据科学与大数据技术</div>
+                </div>
+            </li>
+        </ul>
+
+        <!-- 留言表单（纯前端展示，不提交） -->
+        <section style="margin-top:32px;">
+            <h2 class="section-title">留个言？</h2>
+            <div class="card">
+                <div style="display:grid;gap:14px;max-width:520px;">
+                    <div>
+                        <label style="display:block;font-size:13px;color:#555;margin-bottom:4px;">你的名字</label>
+                        <input type="text" placeholder="匿名也可以哦~"
+                               style="width:100%;padding:10px 14px;border:1px solid #E5E5E5;border-radius:8px;font-size:14px;font-family:inherit;">
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:13px;color:#555;margin-bottom:4px;">留言内容</label>
+                        <textarea rows="4" placeholder="说点什么吧..."
+                                  style="width:100%;padding:10px 14px;border:1px solid #E5E5E5;border-radius:8px;font-size:14px;font-family:inherit;resize:vertical;"></textarea>
+                    </div>
+                    <button class="btn" onclick="alert('谢谢你的留言！（这只是前端示例，没有真的发送出去哦）')">发送留言</button>
+                </div>
+                <p style="margin-top:16px;font-size:12px;color:#888;">
+                    * 此表单仅为前端展示，不会真的提交到服务器。有正式联系请发邮件 ✉️
+                </p>
+            </div>
+        </section>
+
+        <!-- 返回首页 -->
+        <div style="text-align:center;margin-top:40px;">
+            <a href="index.html" class="btn btn-outline">← 返回首页</a>
+        </div>
+    </main>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+        <p style="margin-top:6px;">Python 程序设计课程作业 <span class="wine">·</span> 个人网站</p>
+    </footer>
+</body>
+</html>

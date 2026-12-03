@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张耀尹 · 个人主页</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- ========== 导航栏 ========== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="projects.html">作品集</a></li>
+                <li><a href="contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== 主内容 ========== -->
+    <main class="page">
+        <!-- Hero 区 -->
+        <section class="hero">
+            <h1>张 耀 尹</h1>
+            <div class="subtitle">数据科学 × Python × 问题解决</div>
+            <div class="slogan">"用数据讲故事，用代码造工具"</div>
+        </section>
+
+        <!-- 快速入口 -->
+        <section>
+            <h2 class="section-title">快速导航</h2>
+            <div class="quick-links">
+                <a href="about.html" class="quick-card">
+                    <div class="emoji">👤</div>
+                    <h3>关于我</h3>
+                    <p>简历 · 技能 · 技术作品</p>
+                </a>
+                <a href="projects.html" class="quick-card">
+                    <div class="emoji">📷</div>
+                    <h3>作品集</h3>
+                    <p>昆工的光影 · 镜头记录</p>
+                </a>
+                <a href="contact.html" class="quick-card">
+                    <div class="emoji">📧</div>
+                    <h3>联系我</h3>
+                    <p>邮箱 · GitHub</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 精选作品预览 -->
+        <section>
+            <h2 class="section-title">精选作品</h2>
+            <div class="card-grid">
+                <a href="details/mnist.html" class="card" style="text-decoration:inherit;color:inherit;">
+                    <img class="card-img" src="assets/images/titanic/feature_importance.png" alt="MNIST">
+                    <h3>🤖 MNIST 手写数字识别</h3>
+                    <p class="card-desc">从 0 实现 MLP 神经网络，用 NumPy 完成前向传播、反向传播与梯度下降训练，识别手写数字数据集。</p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">NumPy</span>
+                        <span class="tag">机器学习</span>
+                    </div>
+                </a>
+                <a href="details/flask-dashboard.html" class="card" style="text-decoration:inherit;color:inherit;">
+                    <img class="card-img" src="assets/images/tips/图3_两列_账单与小费散点.png" alt="Flask">
+                    <h3>📊 Flask 交互式数据看板</h3>
+                    <p class="card-desc">Pandas 数据清洗 + Pyecharts 10+ 张实时交互图表，Flask 一键部署的 Tips 数据集可视化看板。</p>
+                    <div class="tags">
+                        <span class="tag">Flask</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Pyecharts</span>
+                    </div>
+                </a>
+                <a href="details/titanic.html" class="card" style="text-decoration:inherit;color:inherit;">
+                    <img class="card-img" src="assets/images/titanic/confusion.png" alt="Titanic">
+                    <h3>🚢 Titanic 生还率预测</h3>
+                    <p class="card-desc">全流程统计分析：数据清洗、特征工程、相关性挖掘、逻辑回归建模，混淆矩阵与特征重要性可视化。</p>
+                    <div class="tags">
+                        <span class="tag">数据挖掘</span>
+                        <span class="tag">可视化</span>
+                        <span class="tag">分类建模</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 沿途的风景 · 入口横幅 -->
+        <section style="margin-top:40px;">
+            <a href="projects.html" style="display:block;text-decoration:none;border-radius:16px;overflow:hidden;position:relative;
+                       min-height:220px;background:radial-gradient(700px 320px at 20% 20%, rgba(245,169,192,.20), transparent 70%),
+                                  radial-gradient(600px 300px at 85% 90%, rgba(27,42,74,.85), transparent 72%), #08080D;">
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+                            padding:36px 40px;color:#fff;">
+                    <div style="font-size:11px;letter-spacing:4px;color:#F5A9C0;margin-bottom:12px;">KUST · 昆明理工大学</div>
+                    <div style="font-size:26px;font-weight:800;letter-spacing:6px;margin-bottom:10px;">沿途的风景</div>
+                    <div style="font-size:13px;color:#C6C9D8;letter-spacing:2px;">比所谓的终点，更有驻足的价值</div>
+                    <div style="margin-top:18px;font-size:13px;color:#F5A9C0;font-weight:600;">走进这段路 →</div>
+                </div>
+            </a>
+        </section>
+    </main>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+        <p style="margin-top:6px;">Python 程序设计课程作业 <span class="wine">·</span> 个人网站</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沿途的风景 · 昆工 · 张耀尹</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/journey.css">
+</head>
+<body class="dark-page">
+    <!-- ========== 导航栏 ========== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="projects.html" class="active">作品集</a></li>
+                <li><a href="contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== 舞台 ========== -->
+    <section class="journey-stage">
+        <div class="stage-sky"></div>
+        <div class="stage-beams"></div>
+        <div class="vp-burst"></div>
+
+        <!-- 斜对角线道路 -->
+        <svg class="road" viewBox="0 0 1000 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="roadGrad" x1="0" y1="1" x2="1" y2="0.15">
+                    <stop offset="0" stop-color="#F5A9C0" stop-opacity="0.30"/>
+                    <stop offset="0.55" stop-color="#F5A9C0" stop-opacity="0.10"/>
+                    <stop offset="1" stop-color="#F5A9C0" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="edgeGrad" x1="0" y1="1" x2="1" y2="0.15">
+                    <stop offset="0" stop-color="#FFD9E6" stop-opacity="0.6"/>
+                    <stop offset="0.6" stop-color="#FFD9E6" stop-opacity="0.25"/>
+                    <stop offset="1" stop-color="#FFD9E6" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <polygon points="40,700 330,700 700,140 655,140" fill="url(#roadGrad)"/>
+            <path d="M40,700 L655,140" stroke="url(#edgeGrad)" stroke-width="2.5" fill="none"/>
+            <path d="M330,700 L700,140" stroke="url(#edgeGrad)" stroke-width="2.5" fill="none"/>
+            <path class="dash" d="M680,140 L185,700" stroke="url(#edgeGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 标题 -->
+        <header class="stage-head">
+            <div class="kicker">KUST · 昆明理工大学</div>
+            <h1>沿途的<br>风景</h1>
+            <p class="quote">「 比所谓的终点，<em>更有驻足的价值</em> 」</p>
+            <p class="hint">点击飞过的照片，可以放大细看 · 下方还有 25 张原片</p>
+        </header>
+
+        <!-- 小女孩（沿对角线走向远处，由大变小） -->
+        <div class="girl-track" id="girlTrack">
+            <div class="girl">
+                <div class="girl-shadow"></div>
+                <svg viewBox="0 0 160 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="积木风格的小女孩">
+                    <rect x="38" y="34" width="84" height="52" rx="20" fill="#2A1F1A"/>
+                    <g class="g-leg-l">
+                        <rect x="56" y="170" width="23" height="62" rx="7" fill="#22335C"/>
+                        <rect x="50" y="224" width="33" height="14" rx="6" fill="#0E1526"/>
+                    </g>
+                    <g class="g-leg-r">
+                        <rect x="81" y="170" width="23" height="62" rx="7" fill="#1B2A4A"/>
+                        <rect x="77" y="224" width="33" height="14" rx="6" fill="#0E1526"/>
+                    </g>
+                    <path d="M50 144 H110 L126 192 H34 Z" fill="#1B2A4A"/>
+                    <path d="M50 144 H110 L111 153 H49 Z" fill="#F5A9C0" opacity="0.9"/>
+                    <rect x="49" y="92" width="62" height="60" rx="11" fill="#F29BB8"/>
+                    <path d="M49 92 H111 V105 L80 126 L49 105 Z" fill="#1B2A4A"/>
+                    <!-- 小书包（背影） -->
+                    <rect x="60" y="104" width="40" height="40" rx="10" fill="#22335C"/>
+                    <rect x="60" y="114" width="40" height="5" fill="#F5A9C0" opacity="0.9"/>
+                    <rect x="70" y="94" width="6" height="18" rx="3" fill="#22335C"/>
+                    <rect x="84" y="94" width="6" height="18" rx="3" fill="#22335C"/>
+                    <g class="g-arm-l">
+                        <rect x="30" y="98" width="18" height="50" rx="9" fill="#F29BB8"/>
+                        <circle cx="39" cy="152" r="9.5" fill="#FFD3B6"/>
+                    </g>
+                    <g class="g-arm-r">
+                        <rect x="112" y="98" width="18" height="50" rx="9" fill="#F29BB8"/>
+                        <circle cx="121" cy="152" r="9.5" fill="#FFD3B6"/>
+                    </g>
+                    <!-- 后脑勺（背影） -->
+                    <rect x="46" y="42" width="68" height="58" rx="17" fill="#2A1F1A"/>
+                    <path d="M52 50 Q64 44 80 44 Q96 44 104 52 Q92 50 80 50 Q64 50 52 50 Z" fill="#3B2C24" opacity="0.8"/>
+                    <circle cx="45" cy="78" r="6.5" fill="#FFD3B6"/>
+                    <circle cx="115" cy="78" r="6.5" fill="#FFD3B6"/>
+                    <path d="M46 96 Q80 106 114 96 L114 84 Q80 96 46 84 Z" fill="#221913"/>
+                    <g class="g-bun">
+                        <circle cx="80" cy="28" r="15" fill="#2A1F1A"/>
+                        <rect x="68" y="38" width="24" height="7" rx="3.5" fill="#F5A9C0"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 向你飞来的照片（三层：近/中/远） -->
+        <div class="flow-layer layer-far" id="flowFar"></div>
+        <div class="flow-layer layer-mid" id="flowMid"></div>
+        <div class="flow-layer" id="flowLayer"></div>
+
+        <!-- 暗角 -->
+        <div class="stage-vignette"></div>
+
+        <button class="flow-toggle" id="flowToggle">⏸ 暂停</button>
+        <div class="scroll-cue">向下滚动 · 25 张原片</div>
+    </section>
+
+    <!-- ========== 说明 + 全部照片 ========== -->
+    <main class="page" style="max-width:1180px;">
+        <p class="journey-note">
+            这是我在<strong>昆明理工大学</strong>的校园里，用手机随手记录下的一些日常 ——
+            秋天落在草坪上的银杏、林荫道上的光影、傍晚操场的晚霞、宿舍楼下的红叶。
+            <br>
+            没有什么宏大的目的地，只是觉得：<strong>走过的路，本身就值得被记住。</strong>
+        </p>
+        <p class="journey-note" style="font-size:13px;color:#7E8496;margin-top:12px;">
+            共 25 张 · 拍摄 / 构图 / 后期：张耀尹 &nbsp;|&nbsp;
+            批量压缩与缩略图由 Python（Pillow）脚本生成
+        </p>
+
+        <div class="photo-grid" id="photoGrid"></div>
+
+        <div style="text-align:center;margin-top:44px;">
+            <a href="about.html" class="btn" style="background:#F5A9C0;color:#141420;">← 回到「关于我」，看我的技术作品</a>
+        </div>
+    </main>
+
+    <!-- ========== 页脚 ========== -->
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+        <p style="margin-top:6px;">Python 程序设计课程作业 <span class="wine">·</span> 个人网站</p>
+    </footer>
+
+    <!-- ========== 灯箱 ========== -->
+    <div class="lightbox" id="lightbox">
+        <button class="lb-close" onclick="closeLightbox()">✕</button>
+        <button class="lb-btn lb-prev" onclick="lbStep(-1)">‹</button>
+        <img id="lbImg" src="" alt="照片">
+        <button class="lb-btn lb-next" onclick="lbStep(1)">›</button>
+        <div class="lb-cap" id="lbCap"></div>
+    </div>
+
+    <script>
+    // ========== 照片数据 ==========
+    const PHOTOS = [
+        { f:'kg01', t:'秋日草坪上的银杏' },
+        { f:'kg02', t:'林荫道' },
+        { f:'kg03', t:'园林一角' },
+        { f:'kg04', t:'花铺里的春天' },
+        { f:'kg05', t:'夜里的一段路' },
+        { f:'kg06', t:'地铁站台' },
+        { f:'kg07', t:'蓝天与草地' },
+        { f:'kg08', t:'石板小径' },
+        { f:'kg09', t:'城市天际线' },
+        { f:'kg10', t:'操场的晚霞' },
+        { f:'kg11', t:'红砖教学楼' },
+        { f:'kg12', t:'粉紫色的黄昏' },
+        { f:'kg13', t:'暮色里的高楼' },
+        { f:'kg14', t:'梧桐与落日' },
+        { f:'kg15', t:'一束白花' },
+        { f:'kg16', t:'演唱会的夜' },
+        { f:'kg17', t:'黄昏小路' },
+        { f:'kg18', t:'紫叶李与红砖' },
+        { f:'kg19', t:'晒太阳的小狗' },
+        { f:'kg20', t:'红枫与蓝天' },
+        { f:'kg21', t:'蓝调时刻' },
+        { f:'kg22', t:'落叶成心' },
+        { f:'kg23', t:'蓝天下的红墙' },
+        { f:'kg24', t:'日落城市' },
+        { f:'kg25', t:'云卷云舒' }
+    ];
+
+    const THUMB = f => `assets/images/kungong/thumbs/${f}.jpg`;
+    const FULL  = f => `assets/images/kungong/${f}.jpg`;
+
+    // ========== 舞台元素 ==========
+    const stage = document.querySelector('.journey-stage');
+    const flowLayer = document.getElementById('flowLayer');
+    const flowMid   = document.getElementById('flowMid');
+    const flowFar   = document.getElementById('flowFar');
+    const girlTrack = document.getElementById('girlTrack');
+    const toggleBtn = document.getElementById('flowToggle');
+
+    // 消失点（画面右上，丁达尔光束就从这里射出）
+    const VP_BASE   = { x: 0.70, y: 0.185 };
+    const VP_F_BASE = { x: 0.68, y: 0.180 };  // 远景略偏左上，避免重叠
+    const VP   = { x: VP_BASE.x, y: VP_BASE.y };
+    const VP_F = { x: VP_F_BASE.x, y: VP_F_BASE.y };
+
+    // 无障碍：用户系统开启"减少动态效果"时，冻结照片飞行
+    const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const motionScale = prefersReduced ? 0 : 1;
+
+    // 鼠标跟随消失点（±3%，带缓动）
+    const VP_AMP = 0.03;
+    let vpTargetX = VP_BASE.x, vpTargetY = VP_BASE.y;
+    window.addEventListener('mousemove', (e) => {
+        vpTargetX = VP_BASE.x + ((e.clientX / window.innerWidth) - 0.5) * 2 * VP_AMP;
+        vpTargetY = VP_BASE.y + ((e.clientY / window.innerHeight) - 0.5) * 2 * VP_AMP;
+    });
+
+    // 主层照片靠近镜头时短暂放大、其余主层卡片淡出的"特写时刻"
+    const FOCUS_T0 = 0.80, FOCUS_T1 = 0.94, FOCUS_BOOST = 0.30, FOCUS_DIM = 0.55;
+    // 小女孩：近处（大）→ 消失点（小），沿道路斜着走远
+    const GIRL = { x0: 0.175, y0: 1.03, x1: 0.675, y1: 0.205, s0: 0.95, s1: 0.14 };
+
+    // 四条射线（近/中景共享）
+    const RAYS = [
+        { x: 0.18, y: 1.26, tilt: -16 },
+        { x: 0.40, y: 1.34, tilt:  -9 },
+        { x: 0.62, y: 1.30, tilt:  -2 },
+        { x: 0.84, y: 1.24, tilt:   6 },
+        { x: 1.06, y: 1.10, tilt:  12 },
+        { x: 1.24, y: 0.86, tilt:  17 }
+    ];
+    // 远景射线偏左上，避免压住主层
+    const RAYS_FAR = [
+        { x: 0.10, y: 1.18, tilt: -20 },
+        { x: 0.30, y: 1.22, tilt: -12 },
+        { x: 0.52, y: 1.20, tilt:  -4 },
+        { x: 0.74, y: 1.14, tilt:   4 },
+        { x: 0.96, y: 1.02, tilt:  10 },
+        { x: 1.14, y: 0.80, tilt:  16 }
+    ];
+
+    let W = stage.clientWidth;
+    let H = stage.clientHeight;
+    window.addEventListener('resize', () => {
+        W = stage.clientWidth;
+        H = stage.clientHeight;
+    });
+
+    // ========== 去重池：保证同一张照片之间至少隔 6 张 ==========
+    const recentPhotos = [];            // 刚飞过的照片 f 列表
+    const RECENT_LOCK = 6;             // 锁多少张内不可再抽
+    function pickPhoto() {
+        const pool = PHOTOS.filter(p => !recentPhotos.includes(p.f));
+        const arr = pool.length > 0 ? pool : PHOTOS;
+        const p = arr[Math.floor(Math.random() * arr.length)];
+        recentPhotos.push(p.f);
+        if (recentPhotos.length > RECENT_LOCK) recentPhotos.shift();
+        return p;
+    }
+    function pickRay(rays) { return rays[Math.floor(Math.random() * rays.length)]; }
+
+    // ========== 生成一层照片 ==========
+    function spawnLayer(layer, rays, count, speed, blurNear, blurFar, scaleBase, scalePower, addClick, useFull) {
+        const cards = [];
+        for (let i = 0; i < count; i++) {
+            const p = pickPhoto();
+            const el = document.createElement('div');
+            el.className = 'flow-card';
+            const initialSrc = useFull ? FULL(p.f) : THUMB(p.f);
+            el.innerHTML = `<img src="${initialSrc}" alt="${p.t}" loading="lazy">
+                            <div class="cap">${p.t}</div>`;
+            const c = {
+                el, p, f: p.f, useFull, _rays: rays,
+                t: Math.random(),
+                speed: speed * (0.75 + Math.random() * 0.5),
+                ray: pickRay(rays),
+                hover: false, blurNear, blurFar, scaleBase, scalePower
+            };
+            if (addClick) {
+                el.addEventListener('mouseenter', () => { c.hover = true; });
+                el.addEventListener('mouseleave', () => { c.hover = false; });
+                el.addEventListener('click', () => openLightbox(c.f));
+            }
+            layer.appendChild(el);
+            cards.push(c);
+        }
+        return cards;
+    }
+
+    // 三层同时飞出（主层用高清图，中/远景用缩略图省带宽）
+    const mainCards = spawnLayer(flowLayer, RAYS, 12, 0.075, 0, 20, 0.16, 1.30, true,  true);
+    const midCards  = spawnLayer(flowMid,   RAYS,  8, 0.095, 1.5, 10, 0.14, 1.25, false, false);
+    const farCards  = spawnLayer(flowFar,   RAYS_FAR, 10, 0.13, 3.5, 22, 0.10, 1.15, false, false);
+
+    // ========== 动画主循环 ==========
+    let paused = false;
+    let girlT = prefersReduced ? 0.35 : 0;
+    let last = performance.now();
+
+    function applyCard(c, vp, dt, focusBoost = 1, focusDim = 1) {
+        c.t += c.speed * dt * motionScale / 1000;
+        if (c.t >= 1) {
+            c.t -= 1;
+            const p = pickPhoto();
+            c.p = p; c.f = p.f; c.ray = pickRay(c._rays);
+            const src = c.useFull ? FULL(p.f) : THUMB(p.f);
+            c.el.querySelector('img').src = src;
+            c.el.querySelector('img').alt = p.t;
+            const cap = c.el.querySelector('.cap');
+            if (cap) cap.textContent = p.t;
+        }
+        const ray = c.ray;
+        const x = (vp.x + (ray.x - vp.x) * c.t) * W;
+        const y = (vp.y + (ray.y - vp.y) * c.t) * H;
+        const s = c.scaleBase + c.scalePower * Math.pow(c.t, 1.30);
+        const op = c.t < 0.06 ? c.t / 0.06
+                 : (c.t > 0.92 ? Math.max(0, (1 - c.t) / 0.08) : 1);
+        const blur = c.t < 0.22 ? c.blurFar * (1 - c.t / 0.22)
+                   : c.t > 0.78 ? c.blurNear * ((c.t - 0.78) / 0.22)
+                   : 0;
+        const ry = ((x / W) - 0.62) * 28 * c.t;
+        const rz = ray.tilt * (1 - c.t) * 0.75;
+        const hs = c.hover ? 1.06 : 1;
+
+        c.el.style.transform =
+            `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) ` +
+            `scale(${(s * hs * focusBoost).toFixed(3)}) rotateY(${ry.toFixed(1)}deg) rotate(${rz.toFixed(1)}deg)`;
+        c.el.style.opacity = (op * focusDim).toFixed(3);
+        c.el.style.filter  = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
+        c.el.style.zIndex  = String(Math.round(c.t * 100));
+    }
+
+    function frame(now) {
+        const dt = Math.min(now - last, 48);
+        last = now;
+
+        // 滚动视差：保留自动播放，只随滚动做轻微位移
+        stage.style.setProperty('--scroll', (window.scrollY || 0) + 'px');
+
+        if (!paused) {
+            // 鼠标跟随：消失点向目标缓动，并同步光束 / 透视原点
+            if (!prefersReduced) {
+                VP.x += (vpTargetX - VP.x) * 0.06;
+                VP.y += (vpTargetY - VP.y) * 0.06;
+                VP_F.x = VP.x - 0.02;
+                VP_F.y = VP.y - 0.005;
+                stage.style.setProperty('--vp-x', (VP.x * 100).toFixed(2) + '%');
+                stage.style.setProperty('--vp-y', (VP.y * 100).toFixed(2) + '%');
+                stage.style.setProperty('--vp-fx', (VP_F.x * 100).toFixed(2) + '%');
+                stage.style.setProperty('--vp-fy', (VP_F.y * 100).toFixed(2) + '%');
+            }
+
+            // —— 小女孩沿对角线走向远处 ——
+            girlT += (dt / 16000) * motionScale;
+            if (girlT >= 1) girlT -= 1;
+            const gx = (GIRL.x0 + (GIRL.x1 - GIRL.x0) * girlT) * W;
+            const gy = (GIRL.y0 + (GIRL.y1 - GIRL.y0) * girlT) * H;
+            const gs = GIRL.s0 + (GIRL.s1 - GIRL.s0) * girlT;
+            girlTrack.style.transform =
+                `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0) translate(-50%, -100%) scale(${gs.toFixed(3)})`;
+            girlTrack.style.opacity = girlT < 0.05
+                ? (girlT / 0.05).toFixed(3)
+                : (girlT > 0.9 ? Math.max(0, (1 - girlT) / 0.1).toFixed(3) : 1);
+
+            // 靠近镜头的照片给一个"特写时刻"，其余主层卡片淡出
+            let focusLevel = 0;
+            if (!prefersReduced) {
+                for (const c of mainCards) {
+                    if (c.t >= FOCUS_T0 && c.t < 1) {
+                        const lv = Math.min(1, (c.t - FOCUS_T0) / (FOCUS_T1 - FOCUS_T0));
+                        if (lv > focusLevel) focusLevel = lv;
+                    }
+                }
+            }
+
+            // —— 三层照片分别刷新 ——
+            mainCards.forEach(c => {
+                const own = (c.t >= FOCUS_T0 && c.t < 1) ? Math.min(1, (c.t - FOCUS_T0) / (FOCUS_T1 - FOCUS_T0)) : 0;
+                const boost = 1 + own * FOCUS_BOOST;
+                const dim = focusLevel > 0 ? 1 - FOCUS_DIM * focusLevel * (own > 0 ? 0 : 1) : 1;
+                applyCard(c, VP, dt, boost, dim);
+            });
+            midCards .forEach(c => applyCard(c, VP, dt));
+            farCards .forEach(c => applyCard(c, VP_F, dt));
+        }
+
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    // ========== 暂停 / 继续 ==========
+    toggleBtn.addEventListener('click', () => {
+        paused = !paused;
+        toggleBtn.textContent = paused ? '▶ 继续' : '⏸ 暂停';
+    });
+
+    // ========== 全部照片网格 ==========
+    document.getElementById('photoGrid').innerHTML = PHOTOS.map(p => `
+        <figure class="photo-item" data-f="${p.f}">
+            <img src="${THUMB(p.f)}" alt="${p.t}" loading="lazy">
+            <figcaption>${p.t}</figcaption>
+        </figure>`).join('');
+
+    // ========== 灯箱 ==========
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+    let lbIndex = 0;
+    let wasPaused = false;
+
+    function openLightbox(f) {
+        const i = PHOTOS.findIndex(p => p.f === f);
+        if (i < 0) return;
+        lbIndex = i;
+        wasPaused = paused;
+        paused = true;
+        toggleBtn.textContent = '▶ 继续';
+        renderLightbox();
+        lb.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    function renderLightbox() {
+        const p = PHOTOS[lbIndex];
+        lbImg.src = FULL(p.f);
+        lbImg.alt = p.t;
+        lbCap.innerHTML = `${p.t}<span>${lbIndex + 1} / ${PHOTOS.length}</span>`;
+    }
+    function lbStep(dir) {
+        lbIndex = (lbIndex + dir + PHOTOS.length) % PHOTOS.length;
+        renderLightbox();
+    }
+    function closeLightbox() {
+        lb.classList.remove('show');
+        document.body.style.overflow = '';
+        paused = wasPaused;
+        toggleBtn.textContent = paused ? '▶ 继续' : '⏸ 暂停';
+    }
+
+    document.addEventListener('click', (e) => {
+        const item = e.target.closest('.photo-item');
+        if (item) openLightbox(item.dataset.f);
+    });
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('show')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') lbStep(-1);
+        if (e.key === 'ArrowRight') lbStep(1);
+    });
+    </script>
+</body>
+</html>

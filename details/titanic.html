@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic 生还率预测 · 详情</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于我</a></li>
+                <li><a href="../projects.html" class="active">作品集</a></li>
+                <li><a href="../contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="breadcrumb">
+            <a href="../about.html">← 返回技术作品</a>
+        </div>
+
+        <div class="detail-header">
+            <h1>🚢 Titanic 生还率预测</h1>
+            <div class="tech">数据挖掘 · 逻辑回归 · Pandas · Seaborn</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>📌 项目简介</h2>
+            <p>
+                经典的 Titanic 数据集数据分析与建模实践——目标是根据乘客信息（性别、舱位、票价、年龄等）
+                预测其是否生还。完整经历了从<strong>数据清洗 → 探索性分析 → 特征工程 → 建模 → 评估</strong>
+                的整个数据科学工作流。
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <h2>🔎 分析流程图</h2>
+            <img src="../assets/images/titanic/flow.png" alt="分析流程">
+            <div class="img-caption">图 1 · 完整分析工作流：从原始数据到模型评估</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>📊 关键发现</h2>
+
+            <img src="../assets/images/titanic/survive_sex_pclass.png" alt="性别与舱位">
+            <div class="img-caption">图 2 · 性别 × 舱位 的生还率对比——头等舱女性生还率最高</div>
+
+            <img src="../assets/images/titanic/survive_age_sex.png" alt="年龄与性别">
+            <div class="img-caption">图 3 · 不同年龄段的生还情况分布</div>
+
+            <img src="../assets/images/titanic/corr_heatmap.png" alt="相关系数">
+            <div class="img-caption">图 4 · 各特征与生还的相关系数热图</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>🤖 建模结果</h2>
+            <p>采用逻辑回归（Logistic Regression）作为基线模型，对特征重要性进行排名：</p>
+
+            <img src="../assets/images/titanic/feature_importance.png" alt="特征重要性">
+            <div class="img-caption">图 5 · 逻辑回归系数（绝对值越大表示该特征越重要）</div>
+
+            <img src="../assets/images/titanic/confusion.png" alt="混淆矩阵">
+            <div class="img-caption">图 6 · 混淆矩阵——在测试集上的分类表现</div>
+
+            <p>
+                从特征重要性看，<strong>性别（Sex）</strong>是预测生还的最关键因素，其次是<strong>舱位（Pclass）</strong>
+                和<strong>票价（Fare）</strong>——这与"妇女儿童优先"和"高舱位更靠近甲板"的历史事实一致。
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <h2>💡 数据挖掘体会</h2>
+            <ul style="list-style:none;padding:0;">
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    数据清洗占 70% 的工作量——缺失值填补策略很重要（年龄用中位数，登船点用众数）
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    特征工程常常比换个更复杂的模型效果更明显
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    可视化是理解数据的最快方式——一张图顶一百个数字
+                </li>
+            </ul>
+        </div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <a href="../about.html" class="btn btn-outline">← 返回技术作品</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 数学建模校赛 A 题 · 详情</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于我</a></li>
+                <li><a href="../projects.html" class="active">作品集</a></li>
+                <li><a href="../contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="breadcrumb">
+            <a href="../about.html">← 返回技术作品</a>
+        </div>
+
+        <div class="detail-header">
+            <h1>📐 2026 数学建模校赛 A 题</h1>
+            <div class="tech">运筹优化 · 路径规划 · Python · 数据处理</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>📌 赛题简介</h2>
+            <p>
+                <strong>题目</strong>：多无人艇风力发电机巡检路径优化问题。
+            </p>
+            <p>
+                海面上有若干座风力发电机，每座有经纬度坐标。用若干艘无人艇对它们进行定期巡检，
+                要求：
+            </p>
+            <ul style="list-style:none;padding-left:0;">
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">▸</span>每艘无人艇从母港出发，最终返回母港
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">▸</span>每座发电机必须被且仅被一艘无人艇访问一次
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">▸</span>在无人艇续航约束下，使<strong>总路径最短</strong>
+                </li>
+            </ul>
+            <p style="margin-top:12px;color:#555;font-size:14px;">
+                → 本质是一个<strong>带约束的多车辆路径规划问题（MVRP）</strong>。
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <h2>🧠 建模思路</h2>
+            <p>我们将问题拆解为两步：</p>
+            <ul style="list-style:none;padding-left:0;">
+                <li style="padding:6px 0;padding-left:24px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">①</span>
+                    <strong>聚类分组</strong>——用 K-Means 把发电机按地理坐标分成 K 组（K = 无人艇数量），
+                    每组对应一艘艇负责的发电机
+                </li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">②</span>
+                    <strong>路径规划</strong>——对每一组分别求解 TSP（旅行商问题），用最近邻启发式 + 2-opt 改进，
+                    得到一条从母港出发、经过组内所有点、返回母港的最短路径
+                </li>
+            </ul>
+        </div>
+
+        <div class="detail-section">
+            <h2>🧩 Python 核心实现</h2>
+            <pre><code># 1. 计算 Haversine 球面距离
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371  # 地球半径 km
+    dlat = np.radians(lat2 - lat1)
+    dlon = np.radians(lon2 - lon1)
+    a = np.sin(dlat/2)**2 + np.cos(...) * np.cos(...) * np.sin(dlon/2)**2
+    return 2 * R * np.arcsin(np.sqrt(a))
+
+# 2. 最近邻 + 2-opt 求解 TSP
+def solve_tsp(points, depot):
+    route = nearest_neighbor(depot, points)  # 初始路径
+    route = two_opt(route)                   # 局部优化
+    return route
+
+# 3. 多船分配：K-Means 聚类
+from sklearn.cluster import KMeans
+coords = np.array([[p.lat, p.lon] for p in turbines])
+labels = KMeans(n_clusters=n_boats).fit_predict(coords)</code></pre>
+        </div>
+
+        <div class="detail-section">
+            <h2>🏆 竞赛过程中的收获</h2>
+            <ul style="list-style:none;padding:0;">
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    <strong>团队协作</strong>——三个人分工：建模 / 编程 / 写论文，效率最大化
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    <strong>论文写作</strong>——数学建模的论文像写说明文：问题重述 → 假设 → 模型 → 求解 → 分析，
+                    每一步都要自圆其说
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    <strong>调参和试错</strong>——K-Means 的 K 值怎么选？2-opt 要迭代几次？
+                    没有标准答案，靠经验和反复试验
+                </li>
+            </ul>
+        </div>
+
+        <div class="detail-section">
+            <h2>📄 相关文件</h2>
+            <p>以下文件保存在本地：</p>
+            <ul style="list-style:none;padding-left:0;font-size:14px;">
+                <li style="padding:6px 0;">📄 <code>A_280_张耀尹,杨定会,白黎_理学院.pdf</code> —— 最终论文</li>
+                <li style="padding:6px 0;">📦 <code>A_280_张耀尹,杨定会,白黎_理学院.zip</code> —— 代码与数据</li>
+                <li style="padding:6px 0;">📄 <code>数学建模题目.pdf</code> —— 赛题原文</li>
+            </ul>
+        </div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <a href="../about.html" class="btn btn-outline">← 返回技术作品</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+    </footer>
+</body>
+</html>

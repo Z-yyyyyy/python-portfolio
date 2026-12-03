@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumPy 综合实验 · 详情</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于我</a></li>
+                <li><a href="../projects.html" class="active">作品集</a></li>
+                <li><a href="../contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="breadcrumb">
+            <a href="../about.html">← 返回技术作品</a>
+        </div>
+
+        <div class="detail-header">
+            <h1>📈 NumPy 综合实验</h1>
+            <div class="tech">NumPy · Matplotlib · PIL · Python</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>📌 项目简介</h2>
+            <p>
+                这是 Python 数据分析与可视化课程的第四次实验——一次搞定<strong>四大任务</strong>：
+                Iris 数据集统计分析、蒙特卡罗撒点法求 π、矩阵运算、图像处理。
+                覆盖了 NumPy 的数组操作、广播机制、线性代数模块、随机数生成等核心能力。
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <h2>🌺 任务 1 · Iris 统计分析</h2>
+            <p>
+                读取经典鸢尾花数据集，计算各属性的均值/方差/标准差，画散点图看品种间的区分度，
+                再用相关系数热图揭示属性间的相关性。
+            </p>
+            <img src="../assets/images/numpy/fig1_散点图.png" alt="散点图">
+            <div class="img-caption">图 1 · 四个属性两两组合的散点图（按品种上色）</div>
+
+            <img src="../assets/images/numpy/fig2_相关系数热图.png" alt="相关热图">
+            <div class="img-caption">图 2 · 皮尔逊相关系数矩阵热图</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>🎲 任务 2 · 蒙特卡罗求 π</h2>
+            <p>
+                在 2×2 的正方形内随机撒点，统计落入单位圆内的比例——圆内点数 / 总点数 ≈ π/4。
+                撒的点越多越接近真实值，这就是<strong>蒙特卡罗方法</strong>的精髓：用概率算确定的东西。
+            </p>
+            <img src="../assets/images/numpy/fig4_撒点示意图.png" alt="撒点示意图">
+            <div class="img-caption">图 3 · 撒点示意图（红点在圆内，蓝点在圆外）</div>
+
+            <img src="../assets/images/numpy/fig5_收敛过程.png" alt="收敛曲线">
+            <div class="img-caption">图 4 · π 的估计值随撒点数量的收敛过程</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>🖼️ 任务 4 · 图像处理</h2>
+            <p>
+                用 NumPy 数组操作实现图像的灰度化和二值化——本质上就是矩阵的逐元素运算。
+            </p>
+            <img src="../assets/images/numpy/fig6_图像对比.png" alt="图像处理">
+            <div class="img-caption">图 5 · 原图 → 灰度图 → 二值化 对比</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>🧩 代码亮点</h2>
+            <pre><code># 蒙特卡罗撒点——只用 NumPy 不用 for 循环！
+def estimate_pi(n=1000000):
+    x = np.random.uniform(-1, 1, n)   # 一次生成 n 个随机点
+    y = np.random.uniform(-1, 1, n)
+    inside = (x**2 + y**2) <= 1        # 布尔数组，向量化判断
+    return 4 * inside.mean()           # mean() 就是"落入比例"</code></pre>
+            <p style="margin-top:10px;font-size:14px;color:#555;">
+                💡 这个实现比写 <code>for</code> 循环快了几十倍——<strong>向量化</strong>是 NumPy 的灵魂。
+            </p>
+        </div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <a href="../about.html" class="btn btn-outline">← 返回技术作品</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+    </footer>
+</body>
+</html>

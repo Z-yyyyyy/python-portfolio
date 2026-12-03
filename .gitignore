@@ -1,0 +1,25 @@
+# ===== 隐私红线：以下绝对不能进 git =====
+# 个人证书原件 PDF（计算机二级 / CET4 / 奖状等）
+assets/images/certs/
+# 原始竞赛材料、证书原件、建模论文等
+文件素材/
+
+# ===== 工具产物 =====
+.trae-html-share-packages/
+.trae-*/
+.screenshots/
+.DS_Store
+Thumbs.db
+
+# ===== 图片缩略图（可由 scripts/make_thumbs.py 重新生成）=====
+assets/images/kungong/thumbs/
+
+# ===== 本地缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+
+# ===== 编辑器 =====
+.vscode/
+.idea/
+*.swp

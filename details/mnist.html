@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST 手写数字识别 · 详情</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于我</a></li>
+                <li><a href="../projects.html" class="active">作品集</a></li>
+                <li><a href="../contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="breadcrumb">
+            <a href="../about.html">← 返回技术作品</a>
+        </div>
+
+        <div class="detail-header">
+            <h1>🤖 MNIST 手写数字识别</h1>
+            <div class="tech">Python · NumPy · 手写 MLP 神经网络</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>📌 项目简介</h2>
+            <p>
+                这是数据结构与算法课的一次 Lab 作业——要求<strong>从零搭建</strong>一个多层感知机（MLP）
+                来识别 MNIST 手写数字数据集。不能用 PyTorch / TensorFlow，只能用纯 NumPy。
+            </p>
+            <p>
+                最终实现的模型在测试集上达到了<strong>96%+ 的准确率</strong>。过程中手写了前向传播、
+                反向传播、梯度下降、Softmax 输出层、交叉熵损失等核心模块。
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <h2>🧠 网络结构</h2>
+            <p>
+                采用三层全连接网络：输入层 784 维（28×28 像素展平）→ 隐藏层 128 单元 + ReLU → 输出层 10 单元 + Softmax。
+            </p>
+            <pre><code># 初始化权重和偏置
+def init_weights():
+    W1 = np.random.randn(784, 128) * 0.01
+    b1 = np.zeros(128)
+    W2 = np.random.randn(128, 10)  * 0.01
+    b2 = np.zeros(10)
+    return W1, b1, W2, b2</code></pre>
+        </div>
+
+        <div class="detail-section">
+            <h2>🔄 训练流程</h2>
+            <p>训练采用 Mini-batch SGD（小批量梯度下降），每轮打乱数据顺序，取 64 个样本一批：</p>
+            <pre><code>for epoch in range(epochs):
+    np.random.shuffle(indices)
+    for start in range(0, n_samples, batch_size):
+        end = start + batch_size
+        X_batch, y_batch = X[start:end], y[start:end]
+        # 前向传播
+        a1, z1 = forward(W1, b1, X_batch)
+        a2, z2 = forward(W2, b2, a1, activation='softmax')
+        # 反向传播（计算梯度）
+        dW2, db2, dW1, db1 = backward(X_batch, y_batch, a1, a2, W2)
+        # 参数更新
+        W1 -= lr * dW1; b1 -= lr * db1
+        W2 -= lr * dW2; b2 -= lr * db2</code></pre>
+        </div>
+
+        <div class="detail-section">
+            <h2>💡 收获与体会</h2>
+            <ul style="list-style:none;padding:0;">
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    真正理解了"反向传播"——之前看公式觉得难，亲手写一遍豁然开朗
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    NumPy 矩阵运算的效率 vs 手写循环——差了 100 倍
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    训练时的超参（学习率、隐藏层大小、正则化）调优是门艺术
+                </li>
+            </ul>
+        </div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <a href="../about.html" class="btn btn-outline">← 返回技术作品</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+    </footer>
+</body>
+</html>

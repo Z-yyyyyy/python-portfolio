@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tips 数据集可视化 · 详情</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于我</a></li>
+                <li><a href="../projects.html" class="active">作品集</a></li>
+                <li><a href="../contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="breadcrumb">
+            <a href="../about.html">← 返回技术作品</a>
+        </div>
+
+        <div class="detail-header">
+            <h1>💡 Tips 数据集可视化</h1>
+            <div class="tech">Seaborn · Matplotlib · Pandas · 统计分析</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>📌 项目简介</h2>
+            <p>
+                这是 Python 数据可视化课程的第十二次实验——用 Seaborn 和 Matplotlib 对 Tips 餐厅小费数据集进行
+                <strong>多维度系统可视化</strong>。从单变量到多变量、从描述性统计到关系挖掘，共输出 9 张图。
+            </p>
+            <p>
+                数据集包含 244 条记录，每条记录有：总消费额、小费金额、性别、是否吸烟、星期、时段、同行人数。
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <h2>📊 全部图表一览</h2>
+
+            <img src="../assets/images/tips/图1_单列连续_总账单直方图.png" alt="直方图">
+            <div class="img-caption">图 1 · 总消费额分布直方图（单变量 · 连续）</div>
+
+            <img src="../assets/images/tips/图2_单列离散_星期订单数.png" alt="星期分布">
+            <div class="img-caption">图 2 · 各星期订单数（单变量 · 离散）</div>
+
+            <img src="../assets/images/tips/图4_两列_星期与消费箱线图.png" alt="箱线图">
+            <div class="img-caption">图 3 · 不同星期的消费额箱线图（两列）</div>
+
+            <img src="../assets/images/tips/图5_多列_相关热力图.png" alt="热力图">
+            <div class="img-caption">图 4 · 多列相关系数热力图</div>
+
+            <img src="../assets/images/tips/图6_多列_成对关系图.png" alt="成对关系图">
+            <div class="img-caption">图 5 · Seaborn PairGrid 成对关系图（数值变量的两两组合）</div>
+
+            <img src="../assets/images/tips/图9_多图_seaborn组合图.png" alt="组合图">
+            <div class="img-caption">图 6 · Seaborn 综合组合图（全貌）</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>🔍 分析结论</h2>
+            <ul style="list-style:none;padding:0;">
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    消费总额呈右偏分布——大部分人花在 10-30 美元，少数大额消费拉高均值
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    周六订单最多，消费额中位数也最高
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    <strong>消费总额和小费正相关</strong>（相关系数约 0.68）
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    同行人数越多，人均小费比例越低
+                </li>
+            </ul>
+        </div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <a href="../about.html" class="btn btn-outline">← 返回技术作品</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+    </footer>
+</body>
+</html>

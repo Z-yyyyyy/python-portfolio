@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask 交互式数据看板 · 详情</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-logo">张耀尹</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">首页</a></li>
+                <li><a href="../about.html">关于我</a></li>
+                <li><a href="../projects.html" class="active">作品集</a></li>
+                <li><a href="../contact.html">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page">
+        <div class="breadcrumb">
+            <a href="../about.html">← 返回技术作品</a>
+        </div>
+
+        <div class="detail-header">
+            <h1>📊 Flask 交互式数据看板</h1>
+            <div class="tech">Flask · Pandas · Pyecharts · ECharts</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>📌 项目简介</h2>
+            <p>
+                这是 Python 数据可视化课程的实验 13——要求用 Flask + Pyecharts 搭建一个<strong>交互式数据看板</strong>。
+                选择经典的 Tips 餐厅小费数据集作为素材，一口气做了 10 张图，覆盖单变量、双变量、多变量、交叉统计。
+            </p>
+            <p>
+                运行方式非常简单：<code>python app.py</code>，然后浏览器访问 <code>http://127.0.0.1:5000</code> 就能看到完整的看板。
+            </p>
+        </div>
+
+        <div class="detail-section">
+            <h2>🎨 看板包含的图表</h2>
+            <ul style="list-style:none;padding:0;">
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>消费总额分布（堆叠柱图）</li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>小费金额分布</li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>星期 × 时段 订单数堆叠</li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>离散变量频数概览（性别/吸烟/同行人数）</li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>消费总额 vs 小费（按性别/吸烟分组散点图）</li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>不同星期的小费水平（箱线图）</li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>星期 × 时段 平均小费（热力图）</li>
+                <li style="padding:6px 0;padding-left:24px;position:relative;"><span style="position:absolute;left:0;color:#722F37;">▸</span>同行人数与小费比例</li>
+            </ul>
+        </div>
+
+        <div class="detail-section">
+            <h2>🖼️ 看板截图</h2>
+            <img src="../assets/images/tips/图3_两列_账单与小费散点.png" alt="散点图">
+            <div class="img-caption">图 1 · 消费总额 vs 小费（按性别分组的散点图）</div>
+
+            <img src="../assets/images/tips/图5_多列_相关热力图.png" alt="热力图">
+            <div class="img-caption">图 2 · 多变量相关系数热力图</div>
+
+            <img src="../assets/images/tips/图9_多图_seaborn组合图.png" alt="组合图">
+            <div class="img-caption">图 3 · Seaborn 组合图全景</div>
+        </div>
+
+        <div class="detail-section">
+            <h2>🧩 核心实现思路</h2>
+            <pre><code>@app.route("/")
+def index():
+    # 1. Pandas 读取 CSV
+    df = pd.read_csv("tips.csv")
+    df["tip_pct"] = df["tip"] / df["total_bill"] * 100
+
+    # 2. 用 Pyecharts 逐张画图
+    sc = Scatter().add_xaxis([]).add_yaxis("女性", data_female)
+    sc.set_global_opts(title_opts=opts.TitleOpts(title="消费 vs 小费"))
+
+    # 3. render_embed() 把图表转成 HTML 片段
+    chart_html = sc.render_embed()
+
+    # 4. 传给模板渲染
+    return render_template("index.html", chart_html=chart_html)</code></pre>
+        </div>
+
+        <div class="detail-section">
+            <h2>💡 亮点</h2>
+            <ul style="list-style:none;padding:0;">
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    离线可用——echarts.min.js 放在本地 static 目录，断网也能跑
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    图表可交互——鼠标悬停看数值、框选、保存 PNG
+                </li>
+                <li style="padding:6px 0;padding-left:20px;position:relative;">
+                    <span style="position:absolute;left:0;color:#722F37;">◆</span>
+                    关键数字提炼——页面顶部汇总数据集的平均消费、平均小费等核心指标
+                </li>
+            </ul>
+        </div>
+
+        <div style="text-align:center;margin-top:32px;">
+            <a href="../about.html" class="btn btn-outline">← 返回技术作品</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
+    </footer>
+</body>
+</html>
