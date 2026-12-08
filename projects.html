@@ -6,6 +6,71 @@
     <title>沿途的风景 · 昆工 · 张耀尹</title>
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/journey.css">
+    <style>
+        /* ===== 技术作品 · 作品证据 ===== */
+        .we-wrap { max-width: 1180px; margin: 76px auto 0; }
+        .we-head { text-align: center; margin-bottom: 36px; }
+        .we-kicker {
+            display: inline-block; font-size: 11px; letter-spacing: 3px;
+            color: #F5A9C0; text-transform: uppercase; margin-bottom: 12px;
+        }
+        .we-head h2 { font-size: 30px; color: #F5F2F5; margin-bottom: 12px; font-weight: 700; }
+        .we-head p { font-size: 14px; color: #8A8FA3; line-height: 1.9; }
+
+        .we-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .we-card {
+            display: flex; flex-direction: column;
+            background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+            border: 1px solid rgba(245,169,192,0.18);
+            border-radius: 16px; padding: 22px 22px 20px;
+            transition: transform .28s ease, border-color .28s ease, background .28s ease;
+        }
+        .we-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245,169,192,0.5);
+            background: linear-gradient(160deg, rgba(245,169,192,0.10), rgba(255,255,255,0.02));
+        }
+        .we-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .we-num { font-size: 13px; color: rgba(245,169,192,0.55); letter-spacing: 1px; }
+        .we-tag { font-size: 11px; color: #B9BDCC; letter-spacing: .5px; }
+        .we-card h3 { font-size: 17px; color: #F5F2F5; font-weight: 600; margin-bottom: 8px; line-height: 1.5; }
+        .we-card p { font-size: 13px; color: #8A8FA3; line-height: 1.85; margin-bottom: 18px; flex: 1; }
+        .we-btn {
+            align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; color: #141420; background: #F5A9C0;
+            padding: 8px 18px; border-radius: 999px; text-decoration: none;
+            font-weight: 600; transition: background .25s ease, transform .25s ease;
+        }
+        .we-btn:hover { background: #FFD9E6; transform: translateX(2px); }
+
+        /* ===== 留言框 ===== */
+        .msg-box {
+            max-width: 760px; margin: 88px auto 0; text-align: center;
+            padding: 44px 32px 40px;
+            border: 1px solid rgba(245,169,192,0.22); border-radius: 20px;
+            background: radial-gradient(120% 140% at 50% 0%, rgba(245,169,192,0.10), rgba(255,255,255,0.015));
+        }
+        .msg-box h2 { font-size: 24px; color: #F5F2F5; font-weight: 700; margin-bottom: 12px; }
+        .msg-box > p { font-size: 14px; color: #8A8FA3; line-height: 1.9; }
+        .msg-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0 16px; }
+        .msg-btn {
+            font-size: 14px; font-weight: 600; padding: 11px 26px; border-radius: 999px;
+            cursor: pointer; text-decoration: none; border: 1px solid transparent;
+            transition: all .25s ease; font-family: inherit;
+        }
+        .msg-btn.primary { background: #F5A9C0; color: #141420; }
+        .msg-btn.primary:hover { background: #FFD9E6; transform: translateY(-2px); }
+        .msg-btn.ghost { background: transparent; color: #E6E3E9; border-color: rgba(245,169,192,0.35); }
+        .msg-btn.ghost:hover { border-color: rgba(245,169,192,0.7); color: #FFD9E6; }
+        .msg-mail { font-size: 13px; color: #F5A9C0; letter-spacing: 0.5px; margin-top: 4px; }
+
+        @media (max-width: 900px) { .we-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 620px) {
+            .we-grid { grid-template-columns: 1fr; }
+            .we-head h2 { font-size: 24px; }
+            .msg-box { padding: 34px 22px 30px; }
+        }
+    </style>
 </head>
 <body class="dark-page">
     <!-- ========== 导航栏 ========== -->
@@ -126,6 +191,64 @@
         </p>
 
         <div class="photo-grid" id="photoGrid"></div>
+
+        <!-- ========== 技术作品 · 作品证据 ========== -->
+        <section class="we-wrap">
+            <div class="we-head">
+                <div class="we-kicker">Technical Works</div>
+                <h2>技术作品 · 作品证据</h2>
+                <p>下面每一项都可以点进去看完整过程 —— 思路、关键代码、运行结果与产出图表。</p>
+            </div>
+            <div class="we-grid">
+                <article class="we-card">
+                    <div class="we-top"><span class="we-num">01</span><span class="we-tag">NumPy · 机器学习</span></div>
+                    <h3>AI 手写数字识别</h3>
+                    <p>纯 NumPy 手写 MLP 的前向与反向传播，未用任何深度学习框架，MNIST 测试集准确率 96%+。</p>
+                    <a class="we-btn" href="details/mnist.html">了解详情 →</a>
+                </article>
+                <article class="we-card">
+                    <div class="we-top"><span class="we-num">02</span><span class="we-tag">Flask · Pandas</span></div>
+                    <h3>Flask 交互式数据看板</h3>
+                    <p>Pandas 处理 + Pyecharts 渲染，10 余张可交互图表，<code>python app.py</code> 一键启动。</p>
+                    <a class="we-btn" href="details/flask-dashboard.html">了解详情 →</a>
+                </article>
+                <article class="we-card">
+                    <div class="we-top"><span class="we-num">03</span><span class="we-tag">数据挖掘 · 逻辑回归</span></div>
+                    <h3>Titanic 生还率预测</h3>
+                    <p>清洗 → 探索性分析 → 特征工程 → 建模 → 混淆矩阵评估，完整走通数据科学流程。</p>
+                    <a class="we-btn" href="details/titanic.html">了解详情 →</a>
+                </article>
+                <article class="we-card">
+                    <div class="we-top"><span class="we-num">04</span><span class="we-tag">NumPy · Matplotlib</span></div>
+                    <h3>NumPy 综合实验</h3>
+                    <p>Iris 统计分析、蒙特卡罗求 π、矩阵运算、图像灰度化与二值化，四个任务一次打通。</p>
+                    <a class="we-btn" href="details/numpy-lab.html">了解详情 →</a>
+                </article>
+                <article class="we-card">
+                    <div class="we-top"><span class="we-num">05</span><span class="we-tag">运筹优化 · K-Means</span></div>
+                    <h3>2026 数学建模校赛 A 题</h3>
+                    <p>带约束的多无人艇巡检路径优化（MVRP）：K-Means 分组 + 最近邻启发式 + 2-opt 局部优化。</p>
+                    <a class="we-btn" href="details/math-modeling.html">了解详情 →</a>
+                </article>
+                <article class="we-card">
+                    <div class="we-top"><span class="we-num">06</span><span class="we-tag">Seaborn · Matplotlib</span></div>
+                    <h3>Tips 小费数据可视化</h3>
+                    <p>9 张图从单变量到多变量系统分析小费数据，账单与小费相关系数约 0.68。</p>
+                    <a class="we-btn" href="details/tips-viz.html">了解详情 →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== 留言 ========== -->
+        <section class="msg-box">
+            <h2>想要交流分享？请留言吧 ^-^</h2>
+            <p>无论是想法、建议，还是想聊聊某个项目，都欢迎写信给我。<br>点下面的按钮会打开 QQ 邮箱，登录后把邮件发到我的邮箱即可。</p>
+            <div class="msg-actions">
+                <a class="msg-btn primary" href="https://mail.qq.com/" target="_blank" rel="noopener">打开 QQ 邮箱写信</a>
+                <button class="msg-btn ghost" type="button" id="copyMail">复制邮箱地址</button>
+            </div>
+            <p class="msg-mail">zyy15987126732@qq.com</p>
+        </section>
 
         <div style="text-align:center;margin-top:44px;">
             <a href="about.html" class="btn" style="background:#F5A9C0;color:#141420;">← 回到「关于我」，看我的技术作品</a>
@@ -438,6 +561,34 @@
         if (e.key === 'ArrowLeft') lbStep(-1);
         if (e.key === 'ArrowRight') lbStep(1);
     });
+
+    // ========== 复制邮箱地址 ==========
+    const copyMail = document.getElementById('copyMail');
+    if (copyMail) {
+        const MAIL = 'zyy15987126732@qq.com';
+        copyMail.addEventListener('click', () => {
+            const done = () => {
+                copyMail.textContent = '已复制 ✓';
+                setTimeout(() => { copyMail.textContent = '复制邮箱地址'; }, 1800);
+            };
+            const fallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = MAIL;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); done(); }
+                catch (err) { window.prompt('请手动复制邮箱：', MAIL); }
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(MAIL).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        });
+    }
     </script>
 </body>
 </html>
