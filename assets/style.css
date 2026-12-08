@@ -512,3 +512,25 @@ code {
     .card-grid { grid-template-columns: 1fr; }
     .detail-header h1 { font-size: 22px; }
 }
+
+/* ---------- 作品作业档案 ---------- */
+.work-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--gray-3);
+    border: 1px solid var(--gray-3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 22px 0 6px;
+}
+.work-meta .wm-item { background: var(--white); padding: 14px 16px; }
+.work-meta .wm-k {
+    display: block; font-size: 11px; letter-spacing: 1px;
+    color: var(--gray-2); margin-bottom: 5px;
+}
+.work-meta .wm-v {
+    display: block; font-size: 13px; color: var(--ink);
+    font-weight: 600; line-height: 1.6;
+}
+@media (max-width: 720px) { .work-meta { grid-template-columns: repeat(2, 1fr); } }
