@@ -11,8 +11,9 @@ assets/images/certs/
 .DS_Store
 Thumbs.db
 
-# ===== 图片缩略图（可由 scripts/make_thumbs.py 重新生成）=====
-assets/images/kungong/thumbs/
+# ===== 图片缩略图 =====
+# 注意：摄影页直接引用 thumbs 里的缩略图，必须随仓库上传（共约 600 KB）
+# 如果重新生成，记得一起提交，否则线上会空白
 
 # ===== 本地缓存 =====
 __pycache__/
