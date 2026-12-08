@@ -177,8 +177,9 @@
         { f:'kg25', t:'云卷云舒' }
     ];
 
-    const THUMB = f => `assets/images/kungong/thumbs/${f}.jpg`;
-    const FULL  = f => `assets/images/kungong/${f}.jpg`;
+    // 缩略图/原图路径。v=2 用于绕开浏览器对旧 404 的缓存，重新生成图片后把版本号加一即可
+    const THUMB = f => `assets/images/kungong/thumbs/${f}.jpg?v=2`;
+    const FULL  = f => `assets/images/kungong/${f}.jpg?v=2`;
 
     // ========== 舞台元素 ==========
     const stage = document.querySelector('.journey-stage');
