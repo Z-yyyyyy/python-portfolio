@@ -534,3 +534,25 @@ code {
     font-weight: 600; line-height: 1.6;
 }
 @media (max-width: 720px) { .work-meta { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- 留言框（联系我页） ---------- */
+.msg-box {
+    max-width: 760px; margin: 48px auto 0; text-align: center;
+    padding: 44px 32px 40px;
+    border: 1px solid var(--wine-light); border-radius: 20px;
+    background: var(--wine-pale);
+}
+.msg-box h2 { font-size: 24px; color: var(--ink); font-weight: 700; margin-bottom: 12px; }
+.msg-box > p { font-size: 14px; color: var(--gray-1); line-height: 1.9; }
+.msg-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0 16px; }
+.msg-btn {
+    font-size: 14px; font-weight: 600; padding: 11px 26px; border-radius: 999px;
+    cursor: pointer; text-decoration: none; border: 1px solid transparent;
+    transition: all .25s ease; font-family: inherit;
+}
+.msg-btn.primary { background: var(--wine); color: var(--white); }
+.msg-btn.primary:hover { background: var(--wine-dark); color: var(--white); transform: translateY(-2px); }
+.msg-btn.ghost { background: transparent; color: var(--wine); border-color: var(--wine-light); }
+.msg-btn.ghost:hover { border-color: var(--wine); background: var(--white); }
+.msg-mail { font-size: 13px; color: var(--wine); letter-spacing: 0.5px; margin-top: 4px; }
+@media (max-width: 620px) { .msg-box { padding: 34px 22px 30px; } }

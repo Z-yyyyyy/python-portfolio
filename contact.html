@@ -41,7 +41,7 @@
                 <div class="contact-icon">🐙</div>
                 <div>
                     <div class="contact-label">GitHub</div>
-                    <a class="contact-value" href="https://github.com/" target="_blank">github.com/zhangyaoyin</a>
+                    <a class="contact-value" href="https://github.com/Z-yyyyyy/python-portfolio" target="_blank">github.com/Z-yyyyyy/python-portfolio</a>
                 </div>
             </li>
             <li>
@@ -53,27 +53,15 @@
             </li>
         </ul>
 
-        <!-- 留言表单（纯前端展示，不提交） -->
-        <section style="margin-top:32px;">
-            <h2 class="section-title">留个言？</h2>
-            <div class="card">
-                <div style="display:grid;gap:14px;max-width:520px;">
-                    <div>
-                        <label style="display:block;font-size:13px;color:#555;margin-bottom:4px;">你的名字</label>
-                        <input type="text" placeholder="匿名也可以哦~"
-                               style="width:100%;padding:10px 14px;border:1px solid #E5E5E5;border-radius:8px;font-size:14px;font-family:inherit;">
-                    </div>
-                    <div>
-                        <label style="display:block;font-size:13px;color:#555;margin-bottom:4px;">留言内容</label>
-                        <textarea rows="4" placeholder="说点什么吧..."
-                                  style="width:100%;padding:10px 14px;border:1px solid #E5E5E5;border-radius:8px;font-size:14px;font-family:inherit;resize:vertical;"></textarea>
-                    </div>
-                    <button class="btn" onclick="alert('谢谢你的留言！（这只是前端示例，没有真的发送出去哦）')">发送留言</button>
-                </div>
-                <p style="margin-top:16px;font-size:12px;color:#888;">
-                    * 此表单仅为前端展示，不会真的提交到服务器。有正式联系请发邮件 ✉️
-                </p>
+        <!-- ========== 留言 ========== -->
+        <section class="msg-box">
+            <h2>想要交流分享？请留言吧 ^-^</h2>
+            <p>无论是想法、建议，还是想聊聊某个项目，都欢迎写信给我。<br>点下面的按钮会打开 QQ 邮箱，登录后把邮件发到我的邮箱即可。</p>
+            <div class="msg-actions">
+                <a class="msg-btn primary" href="https://mail.qq.com/" target="_blank" rel="noopener">打开 QQ 邮箱写信</a>
+                <button class="msg-btn ghost" type="button" id="copyMail">复制邮箱地址</button>
             </div>
+            <p class="msg-mail">zyy15987126732@qq.com</p>
         </section>
 
         <!-- 返回首页 -->
@@ -87,5 +75,35 @@
         <p>© 2026 张耀尹 · 理学院 · 数据科学与大数据技术</p>
         <p style="margin-top:6px;">Python 程序设计课程作业 <span class="wine">·</span> 个人网站</p>
     </footer>
+
+    <script>
+    // ========== 复制邮箱地址 ==========
+    const copyMail = document.getElementById('copyMail');
+    if (copyMail) {
+        const MAIL = 'zyy15987126732@qq.com';
+        copyMail.addEventListener('click', () => {
+            const done = () => {
+                copyMail.textContent = '已复制 ✓';
+                setTimeout(() => { copyMail.textContent = '复制邮箱地址'; }, 1800);
+            };
+            const fallback = () => {
+                const ta = document.createElement('textarea');
+                ta.value = MAIL;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); done(); }
+                catch (err) { window.prompt('请手动复制邮箱：', MAIL); }
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(MAIL).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        });
+    }
+    </script>
 </body>
 </html>

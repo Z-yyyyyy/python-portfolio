@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -48,32 +48,11 @@
         }
         .we-btn:hover { background: var(--wine-dark); color: var(--white); transform: translateX(2px); }
 
-        /* ===== 留言框 ===== */
-        .msg-box {
-            max-width: 760px; margin: 80px auto 0; text-align: center;
-            padding: 44px 32px 40px;
-            border: 1px solid var(--wine-light); border-radius: 20px;
-            background: var(--wine-pale);
-        }
-        .msg-box h2 { font-size: 24px; color: var(--ink); font-weight: 700; margin-bottom: 12px; }
-        .msg-box > p { font-size: 14px; color: var(--gray-1); line-height: 1.9; }
-        .msg-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 24px 0 16px; }
-        .msg-btn {
-            font-size: 14px; font-weight: 600; padding: 11px 26px; border-radius: 999px;
-            cursor: pointer; text-decoration: none; border: 1px solid transparent;
-            transition: all .25s ease; font-family: inherit;
-        }
-        .msg-btn.primary { background: var(--wine); color: var(--white); }
-        .msg-btn.primary:hover { background: var(--wine-dark); color: var(--white); transform: translateY(-2px); }
-        .msg-btn.ghost { background: transparent; color: var(--wine); border-color: var(--wine-light); }
-        .msg-btn.ghost:hover { border-color: var(--wine); background: var(--white); }
-        .msg-mail { font-size: 13px; color: var(--wine); letter-spacing: 0.5px; margin-top: 4px; }
 
         @media (max-width: 900px) { .we-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 620px) {
             .we-grid { grid-template-columns: 1fr; }
             .we-head h2 { font-size: 24px; }
-            .msg-box { padding: 34px 22px 30px; }
         }
     </style>
 </head>
@@ -228,17 +207,6 @@
                 <a class="we-btn" href="details/tips-viz.html">查看作品证据 →</a>
             </article>
         </div>
-    </section>
-
-    <!-- ========== 留言 ========== -->
-    <section class="msg-box">
-        <h2>想要交流分享？请留言吧 ^-^</h2>
-        <p>无论是想法、建议，还是想聊聊某个项目，都欢迎写信给我。<br>点下面的按钮会打开 QQ 邮箱，登录后把邮件发到我的邮箱即可。</p>
-        <div class="msg-actions">
-            <a class="msg-btn primary" href="https://mail.qq.com/" target="_blank" rel="noopener">打开 QQ 邮箱写信</a>
-            <button class="msg-btn ghost" type="button" id="copyMail">复制邮箱地址</button>
-        </div>
-        <p class="msg-mail">zyy15987126732@qq.com</p>
     </section>
 
     <!-- ========== 模态框 ========== -->
@@ -433,34 +401,6 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
     animate();
-
-    // ========== 复制邮箱地址 ==========
-    const copyMail = document.getElementById('copyMail');
-    if (copyMail) {
-        const MAIL = 'zyy15987126732@qq.com';
-        copyMail.addEventListener('click', () => {
-            const done = () => {
-                copyMail.textContent = '已复制 ✓';
-                setTimeout(() => { copyMail.textContent = '复制邮箱地址'; }, 1800);
-            };
-            const fallback = () => {
-                const ta = document.createElement('textarea');
-                ta.value = MAIL;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                try { document.execCommand('copy'); done(); }
-                catch (err) { window.prompt('请手动复制邮箱：', MAIL); }
-                document.body.removeChild(ta);
-            };
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(MAIL).then(done).catch(fallback);
-            } else {
-                fallback();
-            }
-        });
-    }
     </script>
 </body>
 </html>
