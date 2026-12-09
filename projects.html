@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -259,7 +259,7 @@
             const el = document.createElement('div');
             el.className = 'flow-card';
             const initialSrc = useFull ? FULL(p.f) : THUMB(p.f);
-            el.innerHTML = `<img src="${initialSrc}" alt="${p.t}" loading="lazy">
+            el.innerHTML = `<img src="${initialSrc}" alt="${p.t}">
                             <div class="cap">${p.t}</div>`;
             const c = {
                 el, p, f: p.f, useFull, _rays: rays,
@@ -296,8 +296,11 @@
             const p = pickPhoto();
             c.p = p; c.f = p.f; c.ray = pickRay(c._rays);
             const src = c.useFull ? FULL(p.f) : THUMB(p.f);
-            c.el.querySelector('img').src = src;
-            c.el.querySelector('img').alt = p.t;
+            const img = c.el.querySelector('img');
+            // 先加载好再换图，避免卡片飞出来时是一片空白
+            const pre = new Image();
+            pre.onload = () => { img.src = src; img.alt = p.t; };
+            pre.src = src;
             const cap = c.el.querySelector('.cap');
             if (cap) cap.textContent = p.t;
         }
