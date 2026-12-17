@@ -79,6 +79,33 @@
         </div>
 
         <div class="detail-section">
+            <h2>📊 求解结果</h2>
+            <p>
+                下面几张图都是论文里原本的输出，由 Python 直接跑出来，没有重新画过。
+            </p>
+
+            <figure class="fig">
+                <img src="../assets/images/modeling/clustering.jpg" alt="K-Means 聚类参数选择">
+                <figcaption>不同 K 值下的簇内紧致度、簇大小平衡度与综合得分，最后选 K=5</figcaption>
+            </figure>
+
+            <figure class="fig">
+                <img src="../assets/images/modeling/dispatch.jpg" alt="五艘无人艇的停泊点分配与完工时间">
+                <figcaption>五艘无人艇的停泊点分配，以及各自完工时间中「航行」与「停留」的占比（Makespan 1016 min）</figcaption>
+            </figure>
+
+            <figure class="fig">
+                <img src="../assets/images/modeling/tradeoff.jpg" alt="保守性-效率权衡曲线">
+                <figcaption>鲁棒优化里预算参数 Γ 的取舍：Γ 取 1.0 时 Makespan 1075 min，违反约束的概率压到最低</figcaption>
+            </figure>
+
+            <figure class="fig">
+                <img src="../assets/images/modeling/radius.jpg" alt="簇分布与 45km 半径验证">
+                <figcaption>按 45 km 作业半径做的簇分布验证，确认各艇负责的区域没有重复覆盖</figcaption>
+            </figure>
+        </div>
+
+        <div class="detail-section">
             <h2>🧩 Python 核心实现</h2>
             <pre><code># 1. 计算 Haversine 球面距离
 def haversine(lat1, lon1, lat2, lon2):

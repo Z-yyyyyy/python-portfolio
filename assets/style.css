@@ -556,3 +556,6 @@ code {
 .msg-btn.ghost:hover { border-color: var(--wine); background: var(--white); }
 .msg-mail { font-size: 13px; color: var(--wine); letter-spacing: 0.5px; margin-top: 4px; }
 @media (max-width: 620px) { .msg-box { padding: 34px 22px 30px; } }
+
+/* 数模详情页的结果图 */
+.fig { margin: 26px 0; }.fig img { width: 100%; display: block; border-radius: 8px; border: 1px solid #e6dfd5; }.fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #7a6f66; text-align: center; }
