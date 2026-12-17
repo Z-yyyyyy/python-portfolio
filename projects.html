@@ -392,7 +392,7 @@
     // ========== 全部照片网格 ==========
     document.getElementById('photoGrid').innerHTML = PHOTOS.map(p => `
         <figure class="photo-item" data-f="${p.f}">
-            <img src="${THUMB(p.f)}" alt="${p.t}" loading="lazy">
+            <img src="${THUMB(p.f)}" alt="${p.t}">
             <figcaption>${p.t}</figcaption>
         </figure>`).join('');
 

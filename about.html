@@ -289,11 +289,14 @@
     let isHovering = false, isDragging = false;
     let dragStartX = 0, dragStartAngle = 0, activeIndex = 0;
 
+    // 画廊卡片是靠 transform 定位的，加 lazy 后浏览器会判定不在视口里而不加载，所以这里不放 lazy
+    CARDS.forEach(c => { const pre = new Image(); pre.src = c.img; });
+
     CARDS.forEach((card, i) => {
         const el = document.createElement('div');
         el.className = 'photo-card';
         el.innerHTML = `
-            <img src="${card.img}" alt="${card.title}" loading="lazy"
+            <img src="${card.img}" alt="${card.title}"
                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
             <div class="photo-placeholder" style="display:none;">${card.emoji}</div>
             <div class="photo-info">
