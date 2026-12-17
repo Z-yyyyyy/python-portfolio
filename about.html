@@ -290,7 +290,9 @@
     let dragStartX = 0, dragStartAngle = 0, activeIndex = 0;
 
     // 画廊卡片是靠 transform 定位的，加 lazy 后浏览器会判定不在视口里而不加载，所以这里不放 lazy
-    CARDS.forEach(c => { const pre = new Image(); pre.src = c.img; });
+    // 预加载的对象要存进数组，不然会被当成垃圾回收，请求半路就取消了
+    const preloaded = [];
+    CARDS.forEach(c => { const im = new Image(); im.src = c.img; preloaded.push(im); });
 
     CARDS.forEach((card, i) => {
         const el = document.createElement('div');
