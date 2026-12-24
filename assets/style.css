@@ -561,3 +561,31 @@ code {
 .fig { margin: 26px 0; }
 .fig img { width: 100%; display: block; border-radius: 8px; border: 1px solid #e6dfd5; }
 .fig figcaption { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #7a6f66; text-align: center; }
+
+/* 首页 Hero 图文布局 */
+.hero-inner { display: flex; align-items: center; gap: 44px; text-align: left; }
+.hero-photo { flex: 0 0 220px; }
+.hero-photo img { width: 220px; height: 275px; object-fit: cover; border-radius: 12px; display: block; }
+.hero-text { flex: 1; }
+.hero-meta { font-size: 14px; color: #8a7f76; letter-spacing: 1px; margin-bottom: 10px; }
+.hero-note { margin-top: 18px; font-size: 15px; line-height: 1.9; color: var(--gray-1); }
+
+/* 关于页：我的大学轨迹 */
+.timeline { margin-top: 8px; }
+.tl-item { display: flex; gap: 28px; padding: 26px 0; border-bottom: 1px dashed var(--gray-3); }
+.tl-item:last-child { border-bottom: none; }
+.tl-when { flex: 0 0 150px; font-size: 14px; font-weight: 700; color: var(--wine); line-height: 1.6; }
+.tl-body { flex: 1; }
+.tl-body p { font-size: 15px; line-height: 1.95; color: var(--gray-1); margin-bottom: 12px; }
+.tl-pic { margin-top: 10px; }
+.tl-pic img { width: 100%; max-width: 520px; display: block; border-radius: 8px; border: 1px solid var(--gray-3); }
+.tl-pic figcaption { margin-top: 7px; font-size: 13px; color: #8a7f76; }
+
+@media (max-width: 760px) {
+    .hero-inner { flex-direction: column; text-align: center; gap: 24px; }
+    .hero-photo { flex: none; }
+    .hero-photo img { width: 164px; height: 204px; margin: 0 auto; }
+    .hero h1 { font-size: 36px; }
+    .tl-item { flex-direction: column; gap: 8px; }
+    .tl-when { flex: none; }
+}
