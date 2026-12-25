@@ -7,38 +7,42 @@
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/journey.css">
     <style>
+    /* 照片动画区保持深色 */
+    main.journey-dark { background:#06060A; box-shadow:0 0 0 100vmax #06060A; }
+    main.journey-dark .journey-note { color:#C9CEDA; }
+
     .work-dossier { max-width: 860px; margin: 64px auto 24px; padding: 0 24px; }
-    .wd-tag { display:inline-block; font-size:12px; letter-spacing:2px; color:#F5A9C0; border:1px solid rgba(245,169,192,.5); border-radius:999px; padding:4px 12px; }
-    .wd-head h2 { font-size:26px; margin:14px 0 8px; color:#fff; }
-    .wd-sub { color:rgba(255,255,255,.62); font-size:14px; }
+    .wd-tag { display:inline-block; font-size:12px; letter-spacing:2px; color:#8C2F4A; border:1px solid rgba(140,47,74,.35); border-radius:999px; padding:4px 12px; }
+    .wd-head h2 { font-size:26px; margin:14px 0 8px; color:#2B2422; }
+    .wd-sub { color:#7A6F68; font-size:14px; }
     .wd-block { margin-top:32px; }
-    .wd-block h3 { font-size:15px; color:#F5A9C0; letter-spacing:2px; margin-bottom:10px; font-weight:600; }
-    .wd-block p { color:rgba(255,255,255,.78); font-size:15px; line-height:1.95; }
+    .wd-block h3 { font-size:15px; color:#8C2F4A; letter-spacing:2px; margin-bottom:10px; font-weight:600; }
+    .wd-block p { color:#4A423D; font-size:15px; line-height:1.95; }
     .wd-block ol { padding-left:22px; }
-    .wd-block li { color:rgba(255,255,255,.78); font-size:15px; line-height:1.95; margin-bottom:8px; }
+    .wd-block li { color:#4A423D; font-size:15px; line-height:1.95; margin-bottom:8px; }
     .wd-table { width:100%; border-collapse:collapse; font-size:14px; }
-    .wd-table th, .wd-table td { text-align:left; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.78); }
-    .wd-table th { color:#F5A9C0; font-weight:600; }
+    .wd-table th, .wd-table td { text-align:left; padding:10px 12px; border-bottom:1px solid #E7DFD8; color:#4A423D; }
+    .wd-table th { color:#8C2F4A; font-weight:600; }
     .wd-actions { display:flex; gap:14px; margin-top:38px; flex-wrap:wrap; }
-    .wd-btn { display:inline-block; padding:12px 26px; background:#F5A9C0; color:#141420; border-radius:999px; font-size:14px; text-decoration:none; font-weight:600; }
-    .wd-btn-ghost { background:transparent; color:#F5A9C0; border:1px solid rgba(245,169,192,.55); }
+    .wd-btn { display:inline-block; padding:12px 26px; background:#8C2F4A; color:#fff; border-radius:999px; font-size:14px; text-decoration:none; font-weight:600; }
+    .wd-btn-ghost { background:transparent; color:#8C2F4A; border:1px solid rgba(140,47,74,.45); }
     .wd-fig { margin: 30px 0 0; }
-    .wd-fig img { width: 100%; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); display: block; }
-    .wd-fig figcaption { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.5); }
-    .wd-code { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 16px 18px; overflow-x: auto; margin: 0; }
-    .wd-code code { font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.75; color: #E8E6E3; white-space: pre; }
-    .wd-note { margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.55); }
-    .wd-block code { background: rgba(245,169,192,.13); color: #F5A9C0; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .wd-fig img { width: 100%; border-radius: 8px; border: 1px solid #E7DFD8; display: block; }
+    .wd-fig figcaption { margin-top: 8px; font-size: 13px; color: #8A7F76; }
+    .wd-code { background: #F6F1EA; border: 1px solid #E7DFD8; border-radius: 8px; padding: 16px 18px; overflow-x: auto; margin: 0; }
+    .wd-code code { font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.75; color: #3A3330; white-space: pre; }
+    .wd-note { margin-top: 10px; font-size: 13px; color: #8A7F76; }
+    .wd-block code { background: rgba(140,47,74,.09); color: #8C2F4A; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
     .wd-bridge { max-width: 760px; margin: 76px auto 0; padding: 0 24px; text-align: center; }
-    .wd-bridge p { font-size: 22px; color: #fff; letter-spacing: 1px; line-height: 1.7; }
-    .wd-bridge span { display: block; margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.5); }
+    .wd-bridge p { font-size: 22px; color: #2B2422; letter-spacing: 1px; line-height: 1.7; }
+    .wd-bridge span { display: block; margin-top: 12px; font-size: 14px; color: #8A7F76; }
     .wd-photo { max-width: 900px; margin: 34px auto 0; padding: 0 24px; text-align: center; }
     .wd-photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 34px; }
-    .wd-photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; opacity: .92; }
+    .wd-photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
     @media (max-width:760px){ .work-dossier{margin-top:40px;} .wd-head h2{font-size:21px;} .wd-table th,.wd-table td{padding:8px;} .wd-photo-strip{grid-template-columns:repeat(2,1fr);} .wd-bridge{margin-top:52px;} .wd-bridge p{font-size:18px;} }
     </style>
 </head>
-<body class="dark-page">
+<body>
     <!-- ========== 导航栏 ========== -->
     <nav class="navbar">
         <div class="nav-inner">
@@ -231,7 +235,7 @@ python app.py
     </section>
 
     <!-- ========== 说明 + 全部照片 ========== -->
-    <main class="page" style="max-width:1180px;">
+    <main class="page journey-dark" style="max-width:1180px;">
         <p class="journey-note">
             这是我在<strong>昆明理工大学</strong>的校园里，用手机随手记录下的一些日常 ——
             秋天落在草坪上的银杏、林荫道上的光影、傍晚操场的晚霞、宿舍楼下的红叶。
