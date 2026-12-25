@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -22,7 +22,20 @@
     .wd-actions { display:flex; gap:14px; margin-top:38px; flex-wrap:wrap; }
     .wd-btn { display:inline-block; padding:12px 26px; background:#F5A9C0; color:#141420; border-radius:999px; font-size:14px; text-decoration:none; font-weight:600; }
     .wd-btn-ghost { background:transparent; color:#F5A9C0; border:1px solid rgba(245,169,192,.55); }
-    @media (max-width:760px){ .work-dossier{margin-top:40px;} .wd-head h2{font-size:21px;} .wd-table th,.wd-table td{padding:8px;} }
+    .wd-fig { margin: 30px 0 0; }
+    .wd-fig img { width: 100%; border-radius: 8px; border: 1px solid rgba(255,255,255,.12); display: block; }
+    .wd-fig figcaption { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.5); }
+    .wd-code { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 16px 18px; overflow-x: auto; margin: 0; }
+    .wd-code code { font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.75; color: #E8E6E3; white-space: pre; }
+    .wd-note { margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.55); }
+    .wd-block code { background: rgba(245,169,192,.13); color: #F5A9C0; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .wd-bridge { max-width: 760px; margin: 76px auto 0; padding: 0 24px; text-align: center; }
+    .wd-bridge p { font-size: 22px; color: #fff; letter-spacing: 1px; line-height: 1.7; }
+    .wd-bridge span { display: block; margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.5); }
+    .wd-photo { max-width: 900px; margin: 34px auto 0; padding: 0 24px; text-align: center; }
+    .wd-photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 34px; }
+    .wd-photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; opacity: .92; }
+    @media (max-width:760px){ .work-dossier{margin-top:40px;} .wd-head h2{font-size:21px;} .wd-table th,.wd-table td{padding:8px;} .wd-photo-strip{grid-template-columns:repeat(2,1fr);} .wd-bridge{margin-top:52px;} .wd-bridge p{font-size:18px;} }
     </style>
 </head>
 <body class="dark-page">
@@ -40,7 +53,94 @@
     </nav>
 
     <!-- ========== 舞台 ========== -->
-    <section class="journey-stage">
+        <!-- ========== 代表作 ========== -->
+        <section class="work-dossier">
+            <div class="wd-head">
+                <span class="wd-tag">课程实验 · 独立完成</span>
+                <h2>Tips 小费数据集 · 交互式可视化看板</h2>
+                <p class="wd-sub">Flask + Pyecharts，把 244 条餐厅账单做成一个能点、能筛、能联动的网页看板。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>任务</h3>
+                <p>实验要求用一份真实数据做交互式可视化。我选的是 seaborn 自带的 Tips 数据集，244 条餐厅账单记录，想回答一个具体问题：小费到底跟什么有关——账单金额、同行人数，还是星期几、午餐还是晚餐。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>方法</h3>
+                <ol>
+                    <li>先用 pandas 把数据看清楚：244 行 7 列，没有缺失值，但 <code>size</code> 有一桌 6 人只记成一个人，分组统计时得单独说明。</li>
+                    <li>把分析拆成四层：单变量分布、两变量关系、分组对比、多变量热力图，每层对应一到两个图。</li>
+                    <li>每个图用 pyecharts 写成独立函数，返回一段 HTML，再由 Flask 一次性渲染，所以加一个图只要多写一个函数，不用动页面结构。</li>
+                    <li>散点图和箱线图做成可切换维度的形式，换字段不用改页面。</li>
+                </ol>
+            </div>
+
+            <div class="wd-block">
+                <h3>本人贡献</h3>
+                <p>数据读取、字段说明、描述统计、8 个图表函数、Flask 页面结构和样式全部自己写，没有套模板。中途 pyecharts 的默认样式和页面配色打架，是逐个改 <code>init_opts</code> 和主题色才统一下来的。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>成果</h3>
+                <p>一个能在浏览器打开的单页看板，8 个图表：账单分布、小费分布、星期×时段消费对比、性别与吸烟分组、账单-小费散点、按星期箱线图、时段×吸烟箱线图、多变量热力图。看完最直接的感受是：小费比例和账单金额不是线性关系，晚餐的小费比例整体比午餐高。</p>
+            </div>
+
+            <figure class="wd-fig">
+                <img src="assets/images/flask/image2.png" alt="Flask 看板界面：数据集说明、描述统计表和单变量分布图">
+                <figcaption>看板首页：数据集说明、describe() 统计结果和两个单变量分布</figcaption>
+            </figure>
+
+            <div class="wd-block">
+                <h3>关键代码</h3>
+                <pre class="wd-code"><code>def chart_day_time():
+    df = pd.read_csv('tips.csv')
+    g = df.groupby(['day', 'time'])['total_bill'].mean().reset_index()
+    bar = Bar(init_opts=init())
+    bar.add_xaxis(g['day'].tolist())
+    bar.add_yaxis('午餐', g[g['time'] == 'Lunch']['total_bill'].round(2).tolist())
+    bar.add_yaxis('晚餐', g[g['time'] == 'Dinner']['total_bill'].round(2).tolist())
+    return html(bar)</code></pre>
+                <p class="wd-note">每个图都是这样一个函数：读数据、分组、出图、返回 HTML，主页面只负责拼接。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>怎么跑起来</h3>
+                <pre class="wd-code"><code>pip install flask pandas pyecharts
+python app.py
+# 浏览器打开 http://127.0.0.1:5000</code></pre>
+            </div>
+
+            <div class="wd-block">
+                <h3>用到了什么</h3>
+                <table class="wd-table">
+                    <tr><th>技术</th><th>解决什么问题</th></tr>
+                    <tr><td>Flask 路由</td><td>把 8 个图表拼成一个页面</td></tr>
+                    <tr><td>Pyecharts 柱状 / 散点 / 箱线 / 热力</td><td>按数据类型选图：分布用直方图，关系用散点，分组用箱线</td></tr>
+                    <tr><td>pandas groupby</td><td>按星期、时段、性别分组算均值</td></tr>
+                    <tr><td>Jinja2 模板</td><td>把图表 HTML 安全地插进页面</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- ========== 过渡 ========== -->
+        <section class="wd-bridge">
+            <p>学习的路上，也别忘了看看沿途的风景。</p>
+            <span>下面这 25 张，是我这一年在昆工随手拍的。</span>
+        </section>
+
+        <!-- ========== 摄影 ========== -->
+        <section class="wd-photo">
+            <div class="wd-photo-strip">
+                <img src="assets/images/kungong/thumbs/kg01.jpg" alt="昆工校园影像记录">
+                <img src="assets/images/kungong/thumbs/kg07.jpg" alt="昆工校园影像记录">
+                <img src="assets/images/kungong/thumbs/kg13.jpg" alt="昆工校园影像记录">
+                <img src="assets/images/kungong/thumbs/kg19.jpg" alt="昆工校园影像记录">
+            </div>
+            <a class="wd-btn" href="#journeyStage">让照片飞起来 ↓</a>
+        </section>
+
+    <section class="journey-stage" id="journeyStage">
         <div class="stage-sky"></div>
         <div class="stage-beams"></div>
         <div class="vp-burst"></div>
@@ -144,57 +244,6 @@
         </p>
 
         <div class="photo-grid" id="photoGrid"></div>
-
-        <!-- ========== 作品档案 ========== -->
-        <section class="work-dossier">
-            <div class="wd-head">
-                <span class="wd-tag">个人创作</span>
-                <h2>《沿途的风景》—— 校园影像记录</h2>
-                <p class="wd-sub">25 张照片，一个 3D 纵深交互页面，从拍摄到代码都是我自己做的。</p>
-            </div>
-
-            <div class="wd-block">
-                <h3>任务</h3>
-                <p>课程作品集需要一个能体现个人风格、又能持续更新的页面。我选了校园影像记录这个主题，同时想借它练一遍不依赖框架的前端实现。</p>
-            </div>
-
-            <div class="wd-block">
-                <h3>方法</h3>
-                <ol>
-                    <li>用手机在校园里拍了 25 张——银杏、晚霞、操场、红砖楼，都是路过时觉得好看就拍下来，没有摆拍。</li>
-                    <li>写 Python 脚本批量压缩原图、生成 300px 缩略图。25 张原图约 40MB，压完的缩略图一共 623KB。</li>
-                    <li>手写 CSS 3D transform 做纵深飞行，三层速度不同，近大远小，鼠标移动时消失点会跟着偏一点。</li>
-                    <li>加了一个去重池：同一张照片出场后至少隔 6 张才会再出现，所以 25 张素材看起来像几百张。</li>
-                </ol>
-            </div>
-
-            <div class="wd-block">
-                <h3>本人贡献</h3>
-                <p>全部独立完成：拍摄、图片批处理脚本、页面结构、动画、灯箱和键盘翻页交互。没有套用现成模板。</p>
-            </div>
-
-            <div class="wd-block">
-                <h3>成果</h3>
-                <p>25 张作品、单页 3D 纵深流、原图与缩略图双套、手机端可用，键盘左右键可翻页，点击任意一张能看大图。</p>
-            </div>
-
-            <div class="wd-block">
-                <h3>用到了什么</h3>
-                <table class="wd-table">
-                    <tr><th>技术</th><th>解决什么问题</th></tr>
-                    <tr><td>CSS 3D transform</td><td>纵深飞行的透视感</td></tr>
-                    <tr><td>requestAnimationFrame</td><td>动画稳定、不掉帧</td></tr>
-                    <tr><td>去重池（洗牌队列）</td><td>25 张素材不重复</td></tr>
-                    <tr><td>Pillow 批量处理</td><td>原图 40MB → 缩略图 623KB</td></tr>
-                    <tr><td>灯箱 + 键盘事件</td><td>点开看大图、左右翻页</td></tr>
-                </table>
-            </div>
-
-            <div class="wd-actions">
-                <a class="wd-btn" href="https://Z-yyyyyy.github.io/python-portfolio/projects.html" target="_blank" rel="noopener">在线演示 ↗</a>
-                <a class="wd-btn wd-btn-ghost" href="about.html">看我的技术作品</a>
-            </div>
-        </section>
 
         <div style="text-align:center;margin-top:44px;">
             <a href="about.html" class="btn" style="background:#F5A9C0;color:#141420;">← 回到「关于我」，看我的技术作品</a>
