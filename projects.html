@@ -1,4 +1,4 @@
-﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -6,6 +6,24 @@
     <title>沿途的风景 · 昆工 · 张耀尹</title>
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/journey.css">
+    <style>
+    .work-dossier { max-width: 860px; margin: 64px auto 24px; padding: 0 24px; }
+    .wd-tag { display:inline-block; font-size:12px; letter-spacing:2px; color:#F5A9C0; border:1px solid rgba(245,169,192,.5); border-radius:999px; padding:4px 12px; }
+    .wd-head h2 { font-size:26px; margin:14px 0 8px; color:#fff; }
+    .wd-sub { color:rgba(255,255,255,.62); font-size:14px; }
+    .wd-block { margin-top:32px; }
+    .wd-block h3 { font-size:15px; color:#F5A9C0; letter-spacing:2px; margin-bottom:10px; font-weight:600; }
+    .wd-block p { color:rgba(255,255,255,.78); font-size:15px; line-height:1.95; }
+    .wd-block ol { padding-left:22px; }
+    .wd-block li { color:rgba(255,255,255,.78); font-size:15px; line-height:1.95; margin-bottom:8px; }
+    .wd-table { width:100%; border-collapse:collapse; font-size:14px; }
+    .wd-table th, .wd-table td { text-align:left; padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.78); }
+    .wd-table th { color:#F5A9C0; font-weight:600; }
+    .wd-actions { display:flex; gap:14px; margin-top:38px; flex-wrap:wrap; }
+    .wd-btn { display:inline-block; padding:12px 26px; background:#F5A9C0; color:#141420; border-radius:999px; font-size:14px; text-decoration:none; font-weight:600; }
+    .wd-btn-ghost { background:transparent; color:#F5A9C0; border:1px solid rgba(245,169,192,.55); }
+    @media (max-width:760px){ .work-dossier{margin-top:40px;} .wd-head h2{font-size:21px;} .wd-table th,.wd-table td{padding:8px;} }
+    </style>
 </head>
 <body class="dark-page">
     <!-- ========== 导航栏 ========== -->
@@ -126,6 +144,57 @@
         </p>
 
         <div class="photo-grid" id="photoGrid"></div>
+
+        <!-- ========== 作品档案 ========== -->
+        <section class="work-dossier">
+            <div class="wd-head">
+                <span class="wd-tag">个人创作</span>
+                <h2>《沿途的风景》—— 校园影像记录</h2>
+                <p class="wd-sub">25 张照片，一个 3D 纵深交互页面，从拍摄到代码都是我自己做的。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>任务</h3>
+                <p>课程作品集需要一个能体现个人风格、又能持续更新的页面。我选了校园影像记录这个主题，同时想借它练一遍不依赖框架的前端实现。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>方法</h3>
+                <ol>
+                    <li>用手机在校园里拍了 25 张——银杏、晚霞、操场、红砖楼，都是路过时觉得好看就拍下来，没有摆拍。</li>
+                    <li>写 Python 脚本批量压缩原图、生成 300px 缩略图。25 张原图约 40MB，压完的缩略图一共 623KB。</li>
+                    <li>手写 CSS 3D transform 做纵深飞行，三层速度不同，近大远小，鼠标移动时消失点会跟着偏一点。</li>
+                    <li>加了一个去重池：同一张照片出场后至少隔 6 张才会再出现，所以 25 张素材看起来像几百张。</li>
+                </ol>
+            </div>
+
+            <div class="wd-block">
+                <h3>本人贡献</h3>
+                <p>全部独立完成：拍摄、图片批处理脚本、页面结构、动画、灯箱和键盘翻页交互。没有套用现成模板。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>成果</h3>
+                <p>25 张作品、单页 3D 纵深流、原图与缩略图双套、手机端可用，键盘左右键可翻页，点击任意一张能看大图。</p>
+            </div>
+
+            <div class="wd-block">
+                <h3>用到了什么</h3>
+                <table class="wd-table">
+                    <tr><th>技术</th><th>解决什么问题</th></tr>
+                    <tr><td>CSS 3D transform</td><td>纵深飞行的透视感</td></tr>
+                    <tr><td>requestAnimationFrame</td><td>动画稳定、不掉帧</td></tr>
+                    <tr><td>去重池（洗牌队列）</td><td>25 张素材不重复</td></tr>
+                    <tr><td>Pillow 批量处理</td><td>原图 40MB → 缩略图 623KB</td></tr>
+                    <tr><td>灯箱 + 键盘事件</td><td>点开看大图、左右翻页</td></tr>
+                </table>
+            </div>
+
+            <div class="wd-actions">
+                <a class="wd-btn" href="https://Z-yyyyyy.github.io/python-portfolio/projects.html" target="_blank" rel="noopener">在线演示 ↗</a>
+                <a class="wd-btn wd-btn-ghost" href="about.html">看我的技术作品</a>
+            </div>
+        </section>
 
         <div style="text-align:center;margin-top:44px;">
             <a href="about.html" class="btn" style="background:#F5A9C0;color:#141420;">← 回到「关于我」，看我的技术作品</a>
