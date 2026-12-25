@@ -39,7 +39,14 @@
     .wd-photo { max-width: 900px; margin: 34px auto 0; padding: 0 24px; text-align: center; }
     .wd-photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 34px; }
     .wd-photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-    @media (max-width:760px){ .work-dossier{margin-top:40px;} .wd-head h2{font-size:21px;} .wd-table th,.wd-table td{padding:8px;} .wd-photo-strip{grid-template-columns:repeat(2,1fr);} .wd-bridge{margin-top:52px;} .wd-bridge p{font-size:18px;} }
+    .exp-item { margin-top:44px; padding-top:34px; border-top:1px solid #E7DFD8; }
+    .exp-item:first-of-type { border-top:none; padding-top:0; }
+    .exp-item h3 { font-size:18px; color:#2B2422; margin-bottom:12px; }
+    .exp-task, .exp-result { font-size:15px; color:#4A423D; line-height:1.95; }
+    .exp-result { margin-top:14px; }
+    .exp-task b, .exp-result b { color:#8C2F4A; margin-right:6px; }
+    .exp-compare { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:760px){ .work-dossier{margin-top:40px;} .exp-compare{grid-template-columns:1fr;} .wd-head h2{font-size:21px;} .wd-table th,.wd-table td{padding:8px;} .wd-photo-strip{grid-template-columns:repeat(2,1fr);} .wd-bridge{margin-top:52px;} .wd-bridge p{font-size:18px;} }
     </style>
 </head>
 <body>
@@ -124,6 +131,82 @@ python app.py
                     <tr><td>pandas groupby</td><td>按星期、时段、性别分组算均值</td></tr>
                     <tr><td>Jinja2 模板</td><td>把图表 HTML 安全地插进页面</td></tr>
                 </table>
+            </div>
+        </section>
+
+        <!-- ========== 课程实验 ========== -->
+        <section class="work-dossier" id="experiments">
+            <div class="wd-head">
+                <span class="wd-tag">Python 课程实验</span>
+                <h2>数据分析的四个基本动作</h2>
+                <p class="wd-sub">读进来、洗干净、看得懂、画出来。四份作业串成一条线，最后再加一组参数对比。</p>
+            </div>
+
+            <div class="exp-item">
+                <h3>01 读进来 · Titanic 数据集</h3>
+                <p class="exp-task"><b>任务</b>把 csv 读进 pandas，先看结构和缺失，判断这份数据能不能直接拿来分析。</p>
+                <figure class="wd-fig">
+                    <img src="assets/images/exp/titanic_group.png" alt="泰坦尼克数据按性别与舱位统计的生还人数柱状图">
+                    <figcaption>读完数据后的第一张分组统计：性别 × 舱位的生还人数</figcaption>
+                </figure>
+                <pre class="wd-code"><code>df = pd.read_csv('titanic.csv')
+df.info()
+df.isnull().sum()</code></pre>
+                <p class="exp-result"><b>结果</b>891 行 12 列。Cabin 缺 687 个，Age 缺 177 个，接近两成。Age 直接删会把样本删薄，所以后面用中位数补；Cabin 缺得太多，干脆不用。分组看下来，女性生还率明显高于男性，头等舱又高于三等舱。</p>
+            </div>
+
+            <div class="exp-item">
+                <h3>02 洗干净 · penguins 数据集</h3>
+                <p class="exp-task"><b>任务</b>处理缺失值和类型，再确认清洗前后分布有没有被改坏。</p>
+                <figure class="wd-fig">
+                    <img src="assets/images/exp/penguins_box.png" alt="企鹅数据集清洗后各数值特征的箱线图">
+                    <figcaption>清洗后四个数值特征的箱线图，用来看离群值和分布范围</figcaption>
+                </figure>
+                <pre class="wd-code"><code>df = pd.read_csv('penguins.csv')
+df = df.dropna(subset=['bill_length_mm'])
+df['sex'] = df['sex'].astype('category')</code></pre>
+                <p class="exp-result"><b>结果</b>sex 列有零星缺失，数值列也有几行空值，按行删掉之后样本量减少不多，分布形状基本没变。这一步最难的不是写代码，是判断“删掉会不会影响结论”——删完再看一遍箱线图，心里才有底。</p>
+            </div>
+
+            <div class="exp-item">
+                <h3>03 看得懂 · iris 数据集</h3>
+                <p class="exp-task"><b>任务</b>用 describe 和相关系数，看四个特征之间的关系，找出哪些变量在讲同一件事。</p>
+                <figure class="wd-fig">
+                    <img src="assets/images/exp/iris_corr.png" alt="鸢尾花四个特征的相关性热力图">
+                    <figcaption>四个特征的相关系数矩阵：花瓣长与宽 0.96，几乎同步变化</figcaption>
+                </figure>
+                <pre class="wd-code"><code>df.describe()
+df.groupby('species').mean()
+df.corr()</code></pre>
+                <p class="exp-result"><b>结果</b>150 行 4 个特征。花瓣长度和花瓣宽度相关系数 0.96，花萼长度与花瓣长度 0.87，说明这几个指标高度重叠，建模时没必要全塞进去；花萼宽度和另外三个都是负相关，是唯一“独立”的变量。</p>
+            </div>
+
+            <div class="exp-item">
+                <h3>04 画出来 · Tips 数据集</h3>
+                <p class="exp-task"><b>任务</b>把前面的统计结果变成图，按“数据类型”选图，而不是随手挑一个。</p>
+                <figure class="wd-fig">
+                    <img src="assets/images/exp/tips_box.png" alt="按星期分组的小费金额箱线图">
+                    <figcaption>星期 × 账单金额的箱线图，同时看到中位数、离散程度和离群点</figcaption>
+                </figure>
+                <pre class="wd-code"><code>sns.boxplot(data=df, x='day', y='total_bill')
+sns.histplot(data=df, x='total_bill', bins=20)</code></pre>
+                <p class="exp-result"><b>结果</b>244 行 7 列，没有缺失值。单个连续变量用直方图，两个变量的关系用散点，分组比较用箱线图。这张箱线图里周六的中位数最高，但上限也拉得最长，说明周末客单价高、波动也大。</p>
+            </div>
+
+            <div class="exp-item">
+                <h3>★ 综合对比 · 同一份数据，换一个维度</h3>
+                <p class="exp-task"><b>任务</b>同一份 Tips 数据，先按星期看订单量，再按星期 + 时段看平均消费，比较两种切法的结论是否一致。</p>
+                <div class="exp-compare">
+                    <figure class="wd-fig">
+                        <img src="assets/images/exp/tips_day.png" alt="按星期统计的订单数量柱状图">
+                        <figcaption>图 A：只按星期统计订单数</figcaption>
+                    </figure>
+                    <figure class="wd-fig">
+                        <img src="assets/images/exp/tips_time.png" alt="按星期与午餐晚餐时段统计的平均消费柱状图">
+                        <figcaption>图 B：星期 + 午餐/晚餐的平均消费</figcaption>
+                    </figure>
+                </div>
+                <p class="exp-result"><b>结果</b>图 A 只看得到“周六订单最多”，容易得出“周末生意最好”的结论。但拆开时段之后，图 B 显示晚餐的平均消费普遍高于午餐，周六的高订单里晚餐占比更大。所以真正拉高营业额的是晚餐，不是星期六这个日期本身。同一份数据，分组维度少一层，结论就可能反过来。</p>
             </div>
         </section>
 
