@@ -138,75 +138,85 @@ python app.py
         <section class="work-dossier" id="experiments">
             <div class="wd-head">
                 <span class="wd-tag">Python 课程实验</span>
-                <h2>数据分析的四个基本动作</h2>
-                <p class="wd-sub">读进来、洗干净、看得懂、画出来。四份作业串成一条线，最后再加一组参数对比。</p>
+                <h2>这门课的四个实验</h2>
+                <p class="wd-sub">从 turtle 画一面旗，到用字典数词，四个实验正好把基础语法走了一遍。</p>
             </div>
 
             <div class="exp-item">
-                <h3>01 读进来 · Titanic 数据集</h3>
-                <p class="exp-task"><b>任务</b>把 csv 读进 pandas，先看结构和缺失，判断这份数据能不能直接拿来分析。</p>
+                <h3>01 基本语法元素 · 五星红旗绘制与缩放</h3>
+                <p class="exp-task"><b>任务</b>用 turtle 画五星红旗，旗面尺寸随“每格像素数 u”整体缩放，星星位置也要跟着变。</p>
                 <figure class="wd-fig">
-                    <img src="assets/images/exp/titanic_group.png" alt="泰坦尼克数据按性别与舱位统计的生还人数柱状图">
-                    <figcaption>读完数据后的第一张分组统计：性别 × 舱位的生还人数</figcaption>
+                    <img src="assets/images/lab/lab1_flag.png" alt="用turtle绘制的五星红旗运行结果">
+                    <figcaption>运行结果：u=20 时的旗面，宽 30u、高 20u，大星外接圆 3u</figcaption>
                 </figure>
-                <pre class="wd-code"><code>df = pd.read_csv('titanic.csv')
-df.info()
-df.isnull().sum()</code></pre>
-                <p class="exp-result"><b>结果</b>891 行 12 列。Cabin 缺 687 个，Age 缺 177 个，接近两成。Age 直接删会把样本删薄，所以后面用中位数补；Cabin 缺得太多，干脆不用。分组看下来，女性生还率明显高于男性，头等舱又高于三等舱。</p>
+                <pre class="wd-code"><code>width, height = 30 * u, 20 * u
+for i in range(4):
+    t.forward(width); t.right(90)
+draw_stars(u)</code></pre>
+                <p class="exp-result"><b>结果</b>u 一改，宽高、星星半径、小星间距全部按比例跟着缩放，不用改第二遍。画旗面时右转 90 度走四条边，角度写错一点，矩形就会歪成平行四边形；四颗小星各有一角要指向大星中心，靠 rotate 控制。</p>
             </div>
 
             <div class="exp-item">
-                <h3>02 洗干净 · penguins 数据集</h3>
-                <p class="exp-task"><b>任务</b>处理缺失值和类型，再确认清洗前后分布有没有被改坏。</p>
+                <h3>02 分支与循环 · 成绩分级与及格人数统计</h3>
+                <p class="exp-task"><b>任务</b>循环输入 5 名学生的成绩，按 90/60 两条线分等级，最后统计总分、平均分和及格人数。</p>
                 <figure class="wd-fig">
-                    <img src="assets/images/exp/penguins_box.png" alt="企鹅数据集清洗后各数值特征的箱线图">
-                    <figcaption>清洗后四个数值特征的箱线图，用来看离群值和分布范围</figcaption>
+                    <img src="assets/images/lab/lab2_grades.png" alt="成绩分级程序的运行输出截图">
+                    <figcaption>运行结果：59 分判不及格，60 分判及格，89 及格、90 优秀</figcaption>
                 </figure>
-                <pre class="wd-code"><code>df = pd.read_csv('penguins.csv')
-df = df.dropna(subset=['bill_length_mm'])
-df['sex'] = df['sex'].astype('category')</code></pre>
-                <p class="exp-result"><b>结果</b>sex 列有零星缺失，数值列也有几行空值，按行删掉之后样本量减少不多，分布形状基本没变。这一步最难的不是写代码，是判断“删掉会不会影响结论”——删完再看一遍箱线图，心里才有底。</p>
+                <pre class="wd-code"><code>if score >= 90:
+    level = '优秀'
+elif score >= 60:
+    level = '及格'
+else:
+    level = '不及格'</code></pre>
+                <p class="exp-result"><b>结果</b>总分 373，平均分 74.6，及格 4 人。这组输入是特意挑的：59 和 60、89 和 90 正好卡在两条分界线两侧，用来验证 elif 的顺序——如果把 >=60 写在最前面，90 分也会被分到“及格”。</p>
             </div>
 
             <div class="exp-item">
-                <h3>03 看得懂 · iris 数据集</h3>
-                <p class="exp-task"><b>任务</b>用 describe 和相关系数，看四个特征之间的关系，找出哪些变量在讲同一件事。</p>
+                <h3>03 函数和代码复用 · 文具购物与满减结算</h3>
+                <p class="exp-task"><b>任务</b>把“数量 × 单价”抽成一个函数，两种文具都调用它，再按满 20 减 2 算实付。</p>
                 <figure class="wd-fig">
-                    <img src="assets/images/exp/iris_corr.png" alt="鸢尾花四个特征的相关性热力图">
-                    <figcaption>四个特征的相关系数矩阵：花瓣长与宽 0.96，几乎同步变化</figcaption>
+                    <img src="assets/images/lab/lab3_no_discount.png" alt="文具结算程序的运行输出，原价19元实付19元">
+                    <figcaption>第一次调用：19 元没到满减线，实付 19 元</figcaption>
                 </figure>
-                <pre class="wd-code"><code>df.describe()
-df.groupby('species').mean()
-df.corr()</code></pre>
-                <p class="exp-result"><b>结果</b>150 行 4 个特征。花瓣长度和花瓣宽度相关系数 0.96，花萼长度与花瓣长度 0.87，说明这几个指标高度重叠，建模时没必要全塞进去；花萼宽度和另外三个都是负相关，是唯一“独立”的变量。</p>
+                <pre class="wd-code"><code>def subtotal(num, price):
+    return num * price
+
+total = subtotal(2, 2) + subtotal(3, 5)
+pay = total - 2 if total >= 20 else total</code></pre>
+                <p class="exp-result"><b>结果</b>笔 2 支 4 元加本子 3 本 15 元，共 19 元，没触发满减，实付 19。同一个 subtotal 函数被调用了两次，参数不同，金额就不同——这就是把重复计算抽成函数的意义。</p>
             </div>
 
             <div class="exp-item">
-                <h3>04 画出来 · Tips 数据集</h3>
-                <p class="exp-task"><b>任务</b>把前面的统计结果变成图，按“数据类型”选图，而不是随手挑一个。</p>
+                <h3>04 组合数据类型 · 词频统计与词云绘制</h3>
+                <p class="exp-task"><b>任务</b>把文本读成列表，用字典累计每个词出现的次数，再按次数生成词云。</p>
                 <figure class="wd-fig">
-                    <img src="assets/images/exp/tips_box.png" alt="按星期分组的小费金额箱线图">
-                    <figcaption>星期 × 账单金额的箱线图，同时看到中位数、离散程度和离群点</figcaption>
+                    <img src="assets/images/lab/lab4_wordcloud.png" alt="根据policy.txt生成的词云图">
+                    <figcaption>运行结果：policy.txt 生成的词云，字越大表示出现越多</figcaption>
                 </figure>
-                <pre class="wd-code"><code>sns.boxplot(data=df, x='day', y='total_bill')
-sns.histplot(data=df, x='total_bill', bins=20)</code></pre>
-                <p class="exp-result"><b>结果</b>244 行 7 列，没有缺失值。单个连续变量用直方图，两个变量的关系用散点，分组比较用箱线图。这张箱线图里周六的中位数最高，但上限也拉得最长，说明周末客单价高、波动也大。</p>
+                <pre class="wd-code"><code>counts = {}
+for word in words:
+    if word in counts:
+        counts[word] = counts[word] + 1
+    else:
+        counts[word] = 1</code></pre>
+                <p class="exp-result"><b>结果</b>sports.txt 只有 6 个词、3 个不同：跑步出现 3 次，篮球 2 次，游泳 1 次。字典的键是词、值是次数，判重靠 in；换成 policy.txt 后词量大，再用 set 去重算“不同项目数”，两个数字一对比就知道重复率。</p>
             </div>
 
             <div class="exp-item">
-                <h3>★ 综合对比 · 同一份数据，换一个维度</h3>
-                <p class="exp-task"><b>任务</b>同一份 Tips 数据，先按星期看订单量，再按星期 + 时段看平均消费，比较两种切法的结论是否一致。</p>
+                <h3>★ 综合对比 · 同一函数，两组输入</h3>
+                <p class="exp-task"><b>任务</b>还是实验三的结算函数，只改购买数量，比较满减前后的差别。</p>
                 <div class="exp-compare">
                     <figure class="wd-fig">
-                        <img src="assets/images/exp/tips_day.png" alt="按星期统计的订单数量柱状图">
-                        <figcaption>图 A：只按星期统计订单数</figcaption>
+                        <img src="assets/images/lab/lab3_no_discount.png" alt="原价19元时实付19元的结算输出">
+                        <figcaption>输入 A：2 支笔 + 3 本本子，19 元 → 实付 19 元</figcaption>
                     </figure>
                     <figure class="wd-fig">
-                        <img src="assets/images/exp/tips_time.png" alt="按星期与午餐晚餐时段统计的平均消费柱状图">
-                        <figcaption>图 B：星期 + 午餐/晚餐的平均消费</figcaption>
+                        <img src="assets/images/lab/lab3_discount.png" alt="原价20元时实付18元的结算输出">
+                        <figcaption>输入 B：5 支笔 + 2 本本子，20 元 → 实付 18 元</figcaption>
                     </figure>
                 </div>
-                <p class="exp-result"><b>结果</b>图 A 只看得到“周六订单最多”，容易得出“周末生意最好”的结论。但拆开时段之后，图 B 显示晚餐的平均消费普遍高于午餐，周六的高订单里晚餐占比更大。所以真正拉高营业额的是晚餐，不是星期六这个日期本身。同一份数据，分组维度少一层，结论就可能反过来。</p>
+                <p class="exp-result"><b>结果</b>两组只差 1 元钱，结果却差 2 元。原因是判断条件写的是 total &gt;= 20：19 不满足，原样输出；20 刚好满足，减掉 2。这也说明边界值必须写对——如果把条件写成 &gt; 20，这单就减不了。</p>
             </div>
         </section>
 
