@@ -6,6 +6,7 @@ assets/images/certs/
 
 # ===== 提交包材料，不进公开仓库 =====
 experiments/
+_report/
 
 # ===== 工具产物 =====
 .trae-html-share-packages/
