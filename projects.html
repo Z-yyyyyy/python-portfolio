@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="assets/journey.css">
     <style>
     /* 照片动画区保持深色 */
-    main.journey-dark { background:#06060A; box-shadow:0 0 0 100vmax #06060A; }
-    main.journey-dark .journey-note { color:#C9CEDA; }
+    /* 深色只保留在 journey-stage 内部，不再向外扩散 */
 
     .work-dossier { max-width: 860px; margin: 64px auto 24px; padding: 0 24px; }
     .wd-tag { display:inline-block; font-size:12px; letter-spacing:2px; color:#8C2F4A; border:1px solid rgba(140,47,74,.35); border-radius:999px; padding:4px 12px; }
@@ -328,14 +327,14 @@ for word in words:
     </section>
 
     <!-- ========== 说明 + 全部照片 ========== -->
-    <main class="page journey-dark" style="max-width:1180px;">
+    <main class="page" style="max-width:1180px;">
         <p class="journey-note">
             这是我在<strong>昆明理工大学</strong>的校园里，用手机随手记录下的一些日常 ——
             秋天落在草坪上的银杏、林荫道上的光影、傍晚操场的晚霞、宿舍楼下的红叶。
             <br>
             没有什么宏大的目的地，只是觉得：<strong>走过的路，本身就值得被记住。</strong>
         </p>
-        <p class="journey-note" style="font-size:13px;color:#7E8496;margin-top:12px;">
+        <p class="journey-note" style="font-size:13px;color:#8A7F76;margin-top:12px;">
             共 25 张 · 拍摄 / 构图 / 后期：张耀尹 &nbsp;|&nbsp;
             批量压缩与缩略图由 Python（Pillow）脚本生成
         </p>
@@ -343,7 +342,7 @@ for word in words:
         <div class="photo-grid" id="photoGrid"></div>
 
         <div style="text-align:center;margin-top:44px;">
-            <a href="about.html" class="btn" style="background:#F5A9C0;color:#141420;">← 回到「关于我」，看我的技术作品</a>
+            <a href="about.html" class="btn">← 回到「关于我」，看我的技术作品</a>
         </div>
     </main>
 

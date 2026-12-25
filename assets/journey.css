@@ -417,9 +417,9 @@ body.dark-page .nav-links a.active { background: #F5A9C0; color: #141420; }
     text-align: center;
     font-size: 15px;
     line-height: 2;
-    color: #B9BECE;
+    color: #4A423D;
 }
-.journey-note strong { color: #F5A9C0; font-weight: 600; }
+.journey-note strong { color: #8C2F4A; font-weight: 600; }
 
 .photo-grid {
     display: grid;
@@ -433,31 +433,31 @@ body.dark-page .nav-links a.active { background: #F5A9C0; color: #141420; }
     border-radius: 12px;
     overflow: hidden;
     cursor: pointer;
-    background: #101018;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    background: #FFFFFF;
+    border: 1px solid #E7DFD8;
+    box-shadow: 0 6px 18px rgba(43, 36, 34, 0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .photo-item img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    filter: brightness(0.9);
+    filter: brightness(1);
     transition: transform 0.6s ease, filter 0.4s ease;
 }
 .photo-item:hover {
     transform: translateY(-5px);
-    border-color: rgba(245, 169, 192, 0.55);
-    box-shadow: 0 16px 36px rgba(245, 169, 192, 0.2);
+    border-color: rgba(140, 47, 74, 0.45);
+    box-shadow: 0 16px 32px rgba(43, 36, 34, 0.14);
 }
 .photo-item:hover img {
     transform: scale(1.06);
-    filter: brightness(1.05);
+    filter: brightness(1.03);
 }
 .photo-item figcaption {
     padding: 10px 12px;
     font-size: 12px;
-    color: #A9AEBD;
+    color: #8A7F76;
     letter-spacing: 1px;
 }
 
